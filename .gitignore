@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+
+# Variables de entorno: usar los .env.example como plantilla
+.env
+**/.env
+!**/.env.example
+
+# Archivos subidos en ejecución
+BACKEND/uploads/**
+!BACKEND/uploads/.gitkeep
+
+# Reportes generados por herramientas
+eslint-report.json
+snyk-report.json
+*.sarif
+playwright-report/
+test-results/
