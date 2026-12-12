@@ -1,0 +1,27 @@
+# Calidad y pruebas (`qa/`)
+
+El código base (`BACKEND/`, `FRONTEND/`, `docker-compose.yml`, README) no se modifica.
+Pruebas, configuraciones y dependencias de calidad viven aquí.
+
+## Instalar dependencias
+
+Cada carpeta usa su propio lockfile:
+
+```bash
+npm ci --prefix BACKEND
+npm ci --prefix FRONTEND
+npm ci --prefix qa
+```
+
+## Levantar el entorno de CI
+
+Desde la raíz de un clon limpio (no necesita `.env`):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+```
+
+API en http://localhost:4445, frontend en http://localhost:3334 y Postgres en `localhost:15443`.
+Para apagarlo y borrar la base: `docker compose -f docker-compose.yml -f docker-compose.ci.yml down -v`.
+
+En GitHub Actions se usa la acción `./.github/actions/entorno-ci`.

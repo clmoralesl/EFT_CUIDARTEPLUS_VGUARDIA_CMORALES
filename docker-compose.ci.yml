@@ -1,0 +1,46 @@
+# Override para CI. Se usa junto al compose principal, que no se modifica:
+#   docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+# Funciona sin archivos .env. Solo contiene valores de PRUEBA: no usar en producción.
+# Requiere Docker Compose 2.24 o superior (etiqueta !override).
+
+services:
+  cuidarteplus-postgres-et:
+    restart: "no"
+    # Durante la carga del dump Postgres solo escucha por socket local, así que se
+    # verifica por TCP y que la tabla usuarios exista.
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB} -tAc 'SELECT 1 FROM usuarios LIMIT 1' | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  cuidarteplus-backend-et:
+    restart: "no"
+    environment:
+      NODE_ENV: test
+      JWT_SECRET: ${JWT_SECRET:-ci-only-jwt-secret-not-for-production}
+      FRONTEND_URL: http://localhost:${PORT_FRONTEND:-3334}
+    # Reemplaza el bind mount ./BACKEND/uploads para no dejar archivos en el clon.
+    volumes:
+      - uploads_ci:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/ > /dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  cuidarteplus-frontend-et:
+    restart: "no"
+    # El compose base usa 3333 por defecto (ver qa/HALLAZGOS.md, H-01).
+    ports: !override
+      - "${PORT_FRONTEND:-3334}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ > /dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  uploads_ci:
