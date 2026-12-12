@@ -28,3 +28,13 @@ En algunos equipos Windows con Docker Desktop, `localhost` resuelve a `::1` y la
 queda colgada. En ese caso, usar `http://127.0.0.1:4445`.
 
 En GitHub Actions se usa la acción `./.github/actions/entorno-ci`.
+
+## Análisis estático (ESLint)
+
+Desde la raíz, solo errores nuevos:
+
+```bash
+qa/node_modules/.bin/eslint -c qa/eslint/eslint.config.js BACKEND FRONTEND --suppressions-location qa/eslint/suppressions.json
+```
+
+Sin `--suppressions-location` se obtiene la línea base completa.

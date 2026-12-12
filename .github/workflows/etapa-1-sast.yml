@@ -1,0 +1,103 @@
+# Etapa 1: análisis estático (SAST) con ESLint y SonarCloud (issue #4).
+# Política "bloquear solo lo nuevo": qa/eslint/suppressions.json contiene los errores de la línea base.
+# Falla ante un error ESLint nuevo o si el Quality Gate (código nuevo) no pasa.
+# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+
+name: "Etapa 1 - SAST (ESLint + SonarCloud)"
+
+on:
+  pull_request:
+    branches: [qa]
+  push:
+    branches: [qa]
+  workflow_call:
+    secrets:
+      SONAR_TOKEN:
+        required: false
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read # SonarCloud decora el análisis del PR
+
+jobs:
+  sast:
+    name: SAST (ESLint + SonarCloud)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      ESLINT: qa/node_modules/.bin/eslint -c qa/eslint/eslint.config.js BACKEND FRONTEND
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # SonarCloud necesita el historial para detectar código nuevo
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+
+      - name: Instalar herramientas
+        run: npm ci --prefix qa
+
+      # Línea base completa, sin supresiones: es la evidencia y lo que se envía a SonarCloud.
+      # Código 1 = hay hallazgos (esperado); 2 = ESLint no pudo ejecutarse.
+      - name: ESLint, reporte completo
+        run: |
+          codigo=0
+          $ESLINT --format json --output-file qa/reports/eslint-report.json || codigo=$?
+          if [ "$codigo" -gt 1 ]; then exit "$codigo"; fi
+
+      - name: ESLint, solo errores nuevos
+        id: eslint
+        continue-on-error: true # se evalúa al final para no saltar SonarCloud
+        run: $ESLINT --suppressions-location qa/eslint/suppressions.json
+
+      - name: Guardar reporte ESLint
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-eslint
+          path: qa/reports/eslint-report.json
+
+      - name: Análisis SonarCloud
+        id: sonar
+        if: ${{ !cancelled() && env.SONAR_TOKEN != '' }}
+        continue-on-error: true
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_HOST_URL: https://sonarcloud.io
+
+      - name: Resultado de la etapa
+        if: ${{ !cancelled() }}
+        env:
+          ESLINT_RESULTADO: ${{ steps.eslint.outcome }}
+          SONAR_RESULTADO: ${{ steps.sonar.outcome }}
+        run: |
+          case "$SONAR_RESULTADO" in
+            success) gate="✅ aprobado" ;;
+            failure) gate="❌ no aprobado, o el análisis falló" ;;
+            *)       gate="⏭️ omitido (falta SONAR_TOKEN)" ;;
+          esac
+          {
+            echo "### SAST · ESLint (línea base completa)"
+            node qa/eslint/resumen.js qa/reports/eslint-report.json
+            echo
+            echo "**ESLint, errores nuevos:** $ESLINT_RESULTADO"
+            echo "**Quality Gate de SonarCloud:** $gate"
+          } >> "$GITHUB_STEP_SUMMARY"
+          fallo=0
+          if [ "$ESLINT_RESULTADO" = "failure" ]; then
+            echo "::error::ESLint encontró errores nuevos, fuera de qa/eslint/suppressions.json."
+            fallo=1
+          fi
+          if [ "$SONAR_RESULTADO" = "failure" ]; then
+            echo "::error::El Quality Gate de SonarCloud no pasó o el análisis falló."
+            fallo=1
+          fi
+          exit $fallo
