@@ -67,3 +67,10 @@ BACKEND\src\demo-error-nuevo.js
 
 ```
 Sin el archivo, el código de salida es 0.
+
+## Demostración del bloqueo en CI
+
+PR desechable #20 (cerrado sin fusionar), con un archivo que agrega un error `no-unused-vars`:
+
+- [Ejecución fallida](https://github.com/clmoralesl/EFT_CUIDARTEPLUS_VGUARDIA_CMORALES/actions/runs/49042374254): ESLint rechazó el error nuevo y el Quality Gate de SonarCloud también falló.
+- [Ejecución en verde del PR #19](https://github.com/clmoralesl/EFT_CUIDARTEPLUS_VGUARDIA_CMORALES/actions/runs/49039863566): sin errores nuevos y Quality Gate aprobado.
