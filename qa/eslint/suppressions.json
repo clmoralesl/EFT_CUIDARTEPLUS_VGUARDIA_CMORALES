@@ -1,0 +1,67 @@
+{
+  "BACKEND/src/app.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "BACKEND/src/routes/documentos.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "BACKEND/src/routes/examenes.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "BACKEND/src/routes/pacientes.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "FRONTEND/src/components/RoleGuard.jsx": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "FRONTEND/src/pages/auth/Register.jsx": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "FRONTEND/src/pages/examenes/MisResultados.jsx": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "FRONTEND/src/pages/pacientes/PacienteForm.jsx": {
+    "no-unused-vars": {
+      "count": 5
+    }
+  },
+  "FRONTEND/src/pages/pacientes/PacientesList.jsx": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "FRONTEND/src/pages/pacientes/PacientesTabCreate.jsx": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "FRONTEND/src/pages/pacientes/PacientesTabList.jsx": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "FRONTEND/src/pages/usuarios/UsuariosList.jsx": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "FRONTEND/src/pages/usuarios/UsuariosTabCreate.jsx": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  }
+}
