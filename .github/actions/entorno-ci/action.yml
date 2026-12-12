@@ -1,0 +1,59 @@
+name: Entorno CI CuidartePlus
+description: >
+  Levanta PostgreSQL (con el dump de prueba), la API Express y el frontend con
+  Docker Compose y espera a que los tres estén saludables.
+
+inputs:
+  jwt-secret:
+    description: Secreto JWT de prueba para la API
+    required: false
+    default: ci-only-jwt-secret-not-for-production
+  timeout:
+    description: Segundos máximos de espera a que los servicios estén saludables
+    required: false
+    default: "240"
+
+outputs:
+  api_url:
+    description: URL base de la API
+    value: ${{ steps.entorno.outputs.api_url }}
+  web_url:
+    description: URL del frontend
+    value: ${{ steps.entorno.outputs.web_url }}
+
+runs:
+  using: composite
+  steps:
+    - name: Definir puertos y URLs
+      id: entorno
+      shell: bash
+      env:
+        JWT_SECRET_INPUT: ${{ inputs.jwt-secret }}
+      run: |
+        {
+          echo "PORT_BACKEND=4445"
+          echo "PORT_FRONTEND=3334"
+          echo "PORT_POSTGRES=15443"
+          echo "JWT_SECRET=$JWT_SECRET_INPUT"
+        } >> "$GITHUB_ENV"
+        {
+          echo "api_url=http://localhost:4445"
+          echo "web_url=http://localhost:3334"
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Levantar BD + API + frontend
+      shell: bash
+      env:
+        ESPERA: ${{ inputs.timeout }}
+      run: |
+        compose="docker compose -f docker-compose.yml -f docker-compose.ci.yml"
+        $compose up -d --build --wait --wait-timeout "$ESPERA" || {
+          echo "::error::El entorno no quedó saludable. Logs de los servicios:"
+          $compose ps -a
+          $compose logs --no-color
+          exit 1
+        }
+
+    - name: Estado de los servicios
+      shell: bash
+      run: docker compose -f docker-compose.yml -f docker-compose.ci.yml ps
