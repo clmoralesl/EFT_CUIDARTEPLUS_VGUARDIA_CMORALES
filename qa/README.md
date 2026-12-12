@@ -24,4 +24,7 @@ docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wa
 API en http://localhost:4445, frontend en http://localhost:3334 y Postgres en `localhost:15443`.
 Para apagarlo y borrar la base: `docker compose -f docker-compose.yml -f docker-compose.ci.yml down -v`.
 
+En algunos equipos Windows con Docker Desktop, `localhost` resuelve a `::1` y la conexión
+queda colgada. En ese caso, usar `http://127.0.0.1:4445`.
+
 En GitHub Actions se usa la acción `./.github/actions/entorno-ci`.

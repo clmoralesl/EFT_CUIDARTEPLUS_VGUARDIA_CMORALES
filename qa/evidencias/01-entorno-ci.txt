@@ -1,0 +1,14 @@
+Verificación desde un clon limpio (commit 4f411c8, sin .env).
+Puertos y nombres alternativos (4455/3344/15453, verif-*) para no chocar con el entorno local en marcha.
+
+$ docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+NAME                STATUS                   PORTS
+verif-backend-et    Up 3 minutes (healthy)   0.0.0.0:4455->4000/tcp, [::]:4455->4000/tcp
+verif-frontend-et   Up 3 minutes (healthy)   0.0.0.0:3344->80/tcp, [::]:3344->80/tcp
+verif-postgres-et   Up 3 minutes (healthy)   0.0.0.0:15453->5432/tcp, [::]:15453->5432/tcp
+
+POST /autenticacion/login
+admin -> HTTP 200
+medico -> HTTP 200
+paciente -> HTTP 200
+frontend / -> HTTP 200
