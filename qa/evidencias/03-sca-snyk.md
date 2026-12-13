@@ -109,3 +109,14 @@
 | react-router | 7.9.6 | medium | CVE-2026-139997, SNYK-JS-REACTROUTER-23184463 | 7.18.3, 8.3.1 | Se informa, no bloquea |
 | react-router | 7.9.6 | medium | CVE-2026-53666, SNYK-JS-REACTROUTER-18313130 | 7.18.0 | Se informa, no bloquea |
 | yaml | 1.10.2 | medium | CVE-2026-33532, SNYK-JS-YAML-15765520 | 1.10.3, 2.8.3 | Se informa, no bloquea |
+
+## Excepciones agregadas después de la línea base
+
+El 13-12-2026 Snyk publicó dos vulnerabilidades altas de `axios@1.13.2` y la etapa las bloqueó en
+`qa` y en el PR 25, sin cambios en las dependencias: el quality gate detecta lo nuevo. Se aceptó el
+riesgo hasta el 2027-01-31, porque el código base no se modifica.
+
+| ID | Problema | Corregida en |
+|---|---|---|
+| SNYK-JS-AXIOS-24337958 | Confused Deputy | 0.35.0, 1.21.0 |
+| SNYK-JS-AXIOS-24337965 | Improper Validation of Unsafe Equivalence in Input | 0.35.0, 1.21.0 |
