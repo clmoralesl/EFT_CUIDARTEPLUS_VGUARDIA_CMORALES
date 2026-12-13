@@ -1,0 +1,108 @@
+# Etapa 2: análisis de dependencias (SCA) con Snyk (issue #5).
+# Falla ante una high/critical sin excepción vigente en qa/snyk/, o si Snyk no puede ejecutarse.
+# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+
+name: "Etapa 2 - SCA (Snyk)"
+
+on:
+  pull_request:
+    branches: [qa]
+  push:
+    branches: [qa]
+  workflow_call:
+    secrets:
+      SNYK_TOKEN:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write # publicar SARIF en Security > Code scanning
+
+jobs:
+  sca:
+    name: SCA (Snyk)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v5
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Verificar token de Snyk
+        run: |
+          if [ -z "$SNYK_TOKEN" ]; then
+            echo "::error::Falta el secreto SNYK_TOKEN."
+            exit 1
+          fi
+
+      - name: Instalar Snyk CLI
+        run: npm install -g snyk@1
+
+      # Snyk analiza package-lock.json; no hace falta instalar ni modificar dependencias.
+      # Códigos de salida: 0 sin hallazgos, 1 con hallazgos, 2 o 3 error de ejecución.
+      - name: Analizar sin excepciones (línea base) y con excepciones (gate)
+        run: |
+          mkdir -p qa/reports
+          analizar() {
+            set +e
+            snyk test "$@"
+            codigo=$?
+            set -e
+            if [ "$codigo" -gt 1 ]; then echo "::error::Snyk terminó con código $codigo."; fi
+          }
+          for p in backend frontend; do
+            carpeta=${p^^}
+            analizar --file="$carpeta/package-lock.json" \
+              --json-file-output="qa/reports/$p-completo.json" \
+              --sarif-file-output="qa/reports/$p.sarif"
+            analizar --file="$carpeta/package-lock.json" \
+              --policy-path="qa/snyk/$p/.snyk" \
+              --json-file-output="qa/reports/$p-gate.json"
+          done
+
+      - name: Guardar reportes JSON y SARIF
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes-snyk
+          path: |
+            qa/reports/*.json
+            qa/reports/*.sarif
+
+      - name: Publicar BACKEND en Code scanning
+        if: ${{ !cancelled() && hashFiles('qa/reports/backend.sarif') != '' }}
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: qa/reports/backend.sarif
+          category: snyk-backend
+
+      - name: Publicar FRONTEND en Code scanning
+        if: ${{ !cancelled() && hashFiles('qa/reports/frontend.sarif') != '' }}
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: qa/reports/frontend.sarif
+          category: snyk-frontend
+
+      - name: Resultado de la etapa
+        if: ${{ !cancelled() }}
+        run: |
+          codigo=0
+          node qa/snyk/resumen.js qa/reports > qa/reports/tabla.md || codigo=$?
+          {
+            echo "### SCA · Snyk"
+            cat qa/reports/tabla.md
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$codigo" -ne 0 ]; then
+            echo "::error::Hay vulnerabilidades high/critical sin excepción vigente, o falta un reporte."
+          fi
+          exit "$codigo"

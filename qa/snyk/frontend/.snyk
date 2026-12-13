@@ -1,0 +1,5 @@
+# Excepciones de Snyk para FRONTEND. Cada una lleva reason y expires.
+# Se completa a partir del primer reporte sin excepciones (issue #5).
+version: v1.25.0
+ignore: {}
+patch: {}
