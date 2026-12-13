@@ -1,0 +1,227 @@
+{
+  "fecha": "13-12-2026",
+  "resultados": {
+    "CP-26": {
+      "url": "http://localhost:4455/autenticacion/login",
+      "https": false
+    },
+    "CP-27": {
+      "estados": [
+        401,
+        401,
+        401
+      ]
+    },
+    "CP-28": {
+      "alta": 201,
+      "respuesta": "creado",
+      "dialogo": false
+    },
+    "CP-29": {
+      "valido": 200,
+      "sinToken": 401,
+      "adulterado": 401,
+      "vigenciaHoras": 2,
+      "rutaLogout": 404,
+      "despuesDeLogout": 200
+    },
+    "CP-30": {
+      "/pacientes": {
+        "status": 403,
+        "registros": 0
+      },
+      "/pacientes/21": {
+        "status": 403,
+        "registros": 0
+      },
+      "/pacientes/buscar/rut/45123456-0": {
+        "status": 403,
+        "registros": 0
+      },
+      "/examenes": {
+        "status": 200,
+        "registros": 0
+      },
+      "/examenes/paciente/21": {
+        "status": 403,
+        "registros": 0
+      },
+      "/usuarios": {
+        "status": 403,
+        "registros": 0
+      },
+      "/auditoria": {
+        "status": 403,
+        "registros": 0
+      },
+      "/examenes/2": {
+        "status": 500
+      },
+      "/documentos/examen/2": {
+        "status": 403
+      },
+      "detalle de examen propio": {
+        "status": 500,
+        "glosa": "argument of AND must be type boolean, not type text"
+      }
+    },
+    "SEG-reposo-logs": {
+      "contrasenaEnClaro": true,
+      "auditoria": "10"
+    },
+    "CP-39": {
+      "misResultados": {
+        "textos": 24,
+        "fuenteMinPx": 11,
+        "menoresA14": 20,
+        "contrasteBajo45": 2
+      },
+      "ficha": {
+        "textos": 62,
+        "fuenteMinPx": 10.5,
+        "menoresA14": 38,
+        "contrasteBajo45": 6
+      }
+    },
+    "CP-40": {
+      "enlacesAExamenes": 2,
+      "accesoDirecto": true
+    },
+    "CP-41": {
+      "aviso": "Paciente registrado exitosamente"
+    },
+    "CP-42": {
+      "orden": [
+        "nombre_usuario",
+        "password",
+        "Entrar"
+      ],
+      "entro": true
+    },
+    "CP-43": {
+      "controles": 18,
+      "sinNombre": 0,
+      "imagenesSinAlt": 0
+    },
+    "A11Y-lighthouse": {
+      "login": {
+        "puntaje": 96,
+        "fallas": [
+          "color-contrast"
+        ]
+      },
+      "inicio": {
+        "puntaje": 95,
+        "fallas": [
+          "color-contrast",
+          "heading-order"
+        ]
+      },
+      "buscador": {
+        "puntaje": 96,
+        "fallas": [
+          "color-contrast"
+        ]
+      },
+      "ficha": {
+        "puntaje": 94,
+        "fallas": [
+          "color-contrast",
+          "target-size"
+        ]
+      }
+    },
+    "A11Y-zoom200": {
+      "desbordePx": {
+        "inicio": 0,
+        "ficha": 0
+      }
+    },
+    "CP-44": {
+      "urlTrasRecargar": "/mis-resultados"
+    },
+    "CP-45": {
+      "aviso": "Error al buscar paciente | Error de conexión. Verifica tu conexión a internet.",
+      "pantallaEnBlanco": false
+    },
+    "CP-46": {
+      "aviso": "Credenciales inválidas | Error de conexión. Verifica tu conexión a internet."
+    },
+    "CP-47": {
+      "usuarios": {
+        "original": "3",
+        "restaurada": "3"
+      },
+      "pacientes": {
+        "original": "22",
+        "restaurada": "22"
+      },
+      "examen_medico": {
+        "original": "3",
+        "restaurada": "3"
+      },
+      "auditoria": {
+        "original": "24",
+        "restaurada": "24"
+      }
+    },
+    "CP-48": {
+      "version": "158.0.8127.108",
+      "resolucion": "1280x720",
+      "erroresDePagina": 0
+    },
+    "CP-49": {
+      "version": "firefox/162.0",
+      "resolucion": "1280x720",
+      "erroresDePagina": 0
+    },
+    "CP-50": {
+      "desbordePx": {
+        "iphone-apaisado 852x393": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        },
+        "android-apaisado 800x372": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        }
+      }
+    },
+    "CP-51": {
+      "desbordePx": {
+        "iphone14pro 393x852": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        },
+        "galaxyA50 800x372": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        },
+        "tabS7 842x526": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        }
+      }
+    },
+    "CP-52": {
+      "navegador": "Edge 159.0.4402.55",
+      "desbordePx": {
+        "ipad 768x1024": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        },
+        "ipad-air 820x1180": {
+          "inicio": 0,
+          "ficha": 0,
+          "examenes": 0
+        }
+      }
+    }
+  }
+}

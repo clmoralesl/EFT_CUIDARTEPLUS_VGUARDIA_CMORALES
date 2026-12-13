@@ -59,3 +59,20 @@ petición exacta que la provoca. Afecta la disponibilidad de todo el sistema.
 
 Lighthouse le da 88 puntos (umbral 90, CP-36): campos sin nombre accesible (`aria-input-field-name`,
 `label`) y contraste insuficiente (`color-contrast`).
+
+## H-09 · Sin conexión con la API, los mensajes inducen a error (medio)
+
+Al buscar un RUT sin red se muestra "no se encuentra registrado" y se ofrece registrarlo; en el login
+con el backend detenido se ve "Credenciales inválidas" (CP-45, CP-46).
+
+## H-10 · El buscador por RUT no se puede usar en un móvil vertical (alto)
+
+A 393 px de ancho el campo se reduce a pocos píxeles (CP-51).
+
+## H-11 · El cierre de sesión no revoca el token (medio)
+
+La API no tiene ruta de logout; el token sigue siendo válido hasta vencer (2 h). Incumple RF-1.2.
+
+## H-12 · Sin TLS y contraseñas en texto plano (crítico)
+
+La API solo atiende HTTP (CP-26) y las contraseñas se guardan sin bcrypt. Incumple NFR-SEG-1 y NFR-SEG-2.
