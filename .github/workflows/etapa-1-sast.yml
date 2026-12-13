@@ -21,8 +21,13 @@ permissions:
   pull-requests: read # SonarCloud decora el análisis del PR
 
 jobs:
+  api:
+    uses: ./.github/workflows/etapa-3-api.yml
+
   sast:
     name: SAST (ESLint + SonarCloud)
+    needs: api
+    if: ${{ !cancelled() }} # el análisis se hace aunque fallen las pruebas
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -64,6 +69,14 @@ jobs:
         with:
           name: reporte-eslint
           path: qa/reports/eslint-report.json
+
+      - name: Descargar cobertura de las pruebas de API
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/download-artifact@v5
+        with:
+          name: reporte-api
+          path: qa/reports
 
       - name: Análisis SonarCloud
         id: sonar

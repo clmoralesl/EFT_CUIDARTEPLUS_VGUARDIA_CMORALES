@@ -38,3 +38,16 @@ qa/node_modules/.bin/eslint -c qa/eslint/eslint.config.js BACKEND FRONTEND --sup
 ```
 
 Sin `--suppressions-location` se obtiene la línea base completa.
+
+## Pruebas de API
+
+Requieren una base PostgreSQL **desechable** con el dump de prueba (crean y borran datos) y las
+dependencias instaladas en `BACKEND/` y `qa/`.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --wait cuidarteplus-postgres-et
+npm --prefix qa run test:api
+```
+
+La API se levanta sola en el puerto 4100 bajo `c8`; los reportes quedan en `qa/reports/`.
+Variables opcionales: `DATABASE_URL`, `QA_API_PORT`, `QA_CIERRE_PORT`.

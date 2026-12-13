@@ -39,3 +39,9 @@ En `POST /documentos`, `upload.array` (multer, en memoria) se ejecuta antes de `
 (`BACKEND/src/routes/documentos.js`), por lo que una petición sin token llega a cargarse en
 memoria (hasta 10 × 10 MB). Con las vulnerabilidades de denegación de servicio de multer 1.x
 informadas por Snyk, aumenta el riesgo. Identificado por revisión de código; no se ha ejecutado.
+
+## H-06 · El paciente no puede abrir un examen por id (error 500)
+
+`GET /examenes/:id` con rol paciente agrega `AND em.paciente_id = $2` después de `GROUP BY`
+(`BACKEND/src/routes/examenes.js`), lo que genera SQL inválido. Incumple RF-4.1. Comprobado con
+las pruebas de API. La respuesta de error además devuelve el mensaje interno de la base.
