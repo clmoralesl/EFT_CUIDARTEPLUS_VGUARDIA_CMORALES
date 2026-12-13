@@ -64,3 +64,14 @@ npm --prefix qa run test:e2e
 
 Reporte HTML con capturas en `qa/reports/playwright/`. Variables opcionales: `E2E_BASE_URL`,
 `E2E_<ROL>_USER` y `E2E_<ROL>_PASSWORD`.
+
+## DAST (OWASP ZAP)
+
+Con el entorno completo arriba y **desechable** (el escaneo activo escribe datos y puede tumbar la API):
+
+```bash
+bash qa/zap/escanear.sh
+```
+
+En Docker Desktop definir `ZAP_RED=`, `ZAP_WEB_URL=http://host.docker.internal:3334` y
+`ZAP_API_URL=http://host.docker.internal:4445`. Reportes en `qa/reports/zap/`.

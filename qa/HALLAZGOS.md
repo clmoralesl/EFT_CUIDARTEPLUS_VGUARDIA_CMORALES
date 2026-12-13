@@ -46,3 +46,11 @@ informadas por Snyk, aumenta el riesgo. Identificado por revisión de código; n
 `GET /examenes/:id` con rol paciente agrega `AND em.paciente_id = $2` después de `GROUP BY`
 (`BACKEND/src/routes/examenes.js`), lo que genera SQL inválido. Incumple RF-4.1. Comprobado con
 las pruebas de API. La respuesta de error además devuelve el mensaje interno de la base.
+
+## H-07 · Una petición multipart mal formada detiene la API (crítico)
+
+Durante el escaneo activo de ZAP la API se cayó repetidamente (20 veces en una corrida) con
+`Error: Unexpected end of form`: un error de `busboy` que `multer` 1.x no captura en
+`POST /documentos`. El middleware se ejecuta antes de validar el rol (H-05). Con peticiones
+sueltas armadas a mano no se logró reproducir (responden 500), por lo que no se afirma cuál es la
+petición exacta que la provoca. Afecta la disponibilidad de todo el sistema.
