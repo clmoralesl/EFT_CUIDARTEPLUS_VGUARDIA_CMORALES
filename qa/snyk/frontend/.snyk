@@ -1,0 +1,151 @@
+# Excepciones de Snyk para FRONTEND (issue #5). Linea base de la version EFT.
+# No son una aceptacion definitiva: al vencer, Snyk vuelve a bloquear. No se actualizan
+# dependencias porque el codigo base no se modifica; la correccion queda como recomendacion.
+version: v1.25.0
+ignore:
+  SNYK-JS-AXIOS-15969258:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (HTTP Response Splitting). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.31.0, 1.15.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-17111060:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Prototype Pollution). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.31.1, 1.15.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-17172681:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Insertion of Sensitive Information Into Sent Data). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.32.0, 1.16.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-17138883:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Allocation of Resources Without Limits or Throttling). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.14.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-LODASHES-15869627:
+    - "*":
+        reason: "Linea base EFT: high en lodash-es@4.17.21 via formik@2.4.9 (Arbitrary Code Injection). Dependencia transitiva de formik. Prioridad 3. Corregida en 4.18.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-15252993:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Prototype Pollution). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.30.3, 1.13.5."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-16299904:
+    - "*":
+        reason: "Linea base EFT: critical en axios@1.13.2 via axios@1.13.2 (Prototype Pollution). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.31.1, 1.15.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-20245044:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Improper Validation of Specified Quantity in Input). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.20.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-16298058:
+    - "*":
+        reason: "Linea base EFT: critical en axios@1.13.2 via axios@1.13.2 (HTTP Response Splitting). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.31.1, 1.15.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-23188833:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Prototype Pollution). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-FORMDATA-23775757:
+    - "*":
+        reason: "Linea base EFT: high en form-data@4.0.5 via axios@1.13.2 (CRLF Injection). Dependencia de axios para Node; no se verifico su uso en el navegador. Prioridad 3. Corregida en 2.5.6, 3.0.5, 4.0.6."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-17138701:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Allocation of Resources Without Limits or Throttling). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.15.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-18313144:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Open Redirect). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.18.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-23184471:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Inefficient Algorithmic Complexity). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.18.5, 8.5.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-17111062:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Server-side Request Forgery (SSRF)). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.32.0, 1.16.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-20245046:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Improper Validation of Specified Quantity in Input). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.20.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-FOLLOWREDIRECTS-16032162:
+    - "*":
+        reason: "Linea base EFT: high en follow-redirects@1.15.11 via axios@1.13.2 (Improper Removal of Sensitive Information Before Storage or Transfer). Dependencia de axios para Node; no se verifico su uso en el navegador. Prioridad 3. Corregida en 1.16.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-17111079:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Prototype Pollution). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.32.0, 1.16.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-16299923:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Uncontrolled Recursion). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.31.1, 1.15.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-23184458:
+    - "*":
+        reason: "Linea base EFT: critical en react-router@7.9.6 via react-router-dom@7.9.6 (Prototype Pollution). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.18.5, 8.5.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-23184466:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Regular Expression Denial of Service (ReDoS)). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.18.3, 8.3.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-16299921:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Improperly Controlled Modification of Dynamically-Determined Object Attributes). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.15.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-17137394:
+    - "*":
+        reason: "Linea base EFT: critical en react-router@7.9.6 via react-router-dom@7.9.6 (Deserialization of Untrusted Data). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.14.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-18313148:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Inefficient Algorithmic Complexity). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.18.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-LODASH-15869625:
+    - "*":
+        reason: "Linea base EFT: high en lodash@4.17.21 via formik@2.4.9 (Arbitrary Code Injection). Dependencia transitiva de formik. Prioridad 3. Corregida en 4.18.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-16417750:
+    - "*":
+        reason: "Linea base EFT: critical en axios@1.13.2 via axios@1.13.2 (Prototype Pollution). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.15.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-20245060:
+    - "*":
+        reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (Server-side Request Forgery (SSRF)). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.20.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-14908531:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Cross-site Scripting (XSS)). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 7.12.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-REACTROUTER-17138887:
+    - "*":
+        reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Open Redirect). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 6.30.4, 7.14.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+patch: {}
