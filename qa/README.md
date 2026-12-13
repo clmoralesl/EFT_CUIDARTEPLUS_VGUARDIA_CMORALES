@@ -100,3 +100,13 @@ Secretos: `SONAR_TOKEN` y `SNYK_TOKEN`.
 `qa/manual/ejecutar.mjs` ejecuta CP-26 a CP-30 y CP-39 a CP-52 y deja las capturas en
 `qa/evidencias/manuales/`. Requiere Chrome, Edge y Firefox instalados y un entorno **desechable**
 (detiene el backend y crea datos). Variables: `API_URL`, `WEB_URL`, `BACKEND_CT`, `DB_CT`, `FIREFOX`.
+
+## Casos de la planilla
+
+`qa/casos/funcionales.spec.mjs` ejecuta CP-01 a CP-25 y CP-53 a CP-61 (entorno **desechable** recién
+creado; un caso que falla es un resultado, no un error de la suite). Variables: `E2E_BASE_URL`,
+`API_URL`, `DATABASE_URL`. Después, `python qa/casos/planilla.py` genera la planilla de ejecución.
+
+```bash
+qa/node_modules/.bin/playwright test -c qa/casos/playwright.config.mjs
+```
