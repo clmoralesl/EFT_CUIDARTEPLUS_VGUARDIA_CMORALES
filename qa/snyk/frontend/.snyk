@@ -148,4 +148,14 @@ ignore:
         reason: "Linea base EFT: high en react-router@7.9.6 via react-router-dom@7.9.6 (Open Redirect). La SPA usa BrowserRouter sin renderizado en servidor; no se verifico la aplicabilidad de cada CVE. Prioridad 2. Corregida en 6.30.4, 7.14.1."
         expires: 2027-01-31T00:00:00.000Z
         created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-24337958:
+    - "*":
+        reason: "Publicada el 2026-12-13, despues de la linea base: high en axios@1.13.2 via axios@1.13.2 (Confused Deputy). Riesgo aceptado porque el codigo base no se modifica; no se verifico su aplicabilidad. Prioridad 1. Corregida en 0.35.0, 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-AXIOS-24337965:
+    - "*":
+        reason: "Publicada el 2026-12-13, despues de la linea base: high en axios@1.13.2 via axios@1.13.2 (Improper Validation of Unsafe Equivalence in Input). Riesgo aceptado porque el codigo base no se modifica; no se verifico su aplicabilidad. Prioridad 1. Corregida en 0.35.0, 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
 patch: {}
