@@ -7,7 +7,7 @@
 - **Casos de prueba:** 64 ejecutados (61 de la v11 y 3 nuevos), 47 aprobados, 17 fallados, 0 bloqueados. Los 19 casos manuales asistidos tienen revisión humana pendiente.
 - **Pruebas automatizadas:** 72 de API (54 pasan, 18 defectos conocidos, 68,8 % de líneas cubiertas) y 16 E2E (13 pasan, 3 defectos conocidos).
 - **Análisis:** ESLint, 36 hallazgos en la línea base; Snyk, 27 vulnerabilidades en el backend y 67 en el frontend en el primer análisis; ZAP, sin alertas de nivel FAIL.
-- **Rendimiento:** CRUD bajo 300 ms (p95) en la medición local; solo falla la accesibilidad del formulario de examen (88 de 90).
+- **Rendimiento:** con 20 usuarios y la carga inicial, CRUD bajo 300 ms (p95). Con 200 usuarios y las 32 operaciones de la API, ninguna medición cumple (p95 global 4,7 s; `10-carga-200.md`). La accesibilidad del formulario de examen queda en 88 de 90.
 
 ### 6.2 Sospechas verificadas
 
@@ -38,6 +38,7 @@ Severidad según la escala del apartado 3.8; seguridad clasificada con OWASP Top
 | R-08 | Dependencias con vulnerabilidades críticas y altas (multer, axios, react-router y otras) | Alta | A03 Fallos en la cadena de suministro | NFR-SEG-5 | 19.628 art. 11 | `03-sca-snyk.md` | Actualizar antes del 2027-01-31, cuando vencen las excepciones |
 | R-09 | El paciente recibe error 500 al abrir su examen y la respuesta muestra el mensaje de la base (H-06) | Alta | A10 Manejo de condiciones excepcionales | RF-4.1 | 20.584 art. 13; 19.628 art. 12 | CP-16 | Corregir la consulta SQL y devolver errores genéricos |
 | R-10 | El buscador por RUT no se puede usar en un móvil vertical (H-10) | Alta | ISO 25010: capacidad de interacción | NFR-COMPAT-2, RES-3 | — | CP-51 | Apilar el campo y los botones en pantallas angostas |
+| R-25 | Las escrituras de `/roles` y `DELETE /usuarios` con token aplican el cambio, responden 500 y no quedan auditadas (H-13) | Alta | A09 Fallos de registro y alerta | RF-2.8, RF-5.1, NFR-SEG-6 | 19.628 art. 11; 20.584 art. 13 | `10-carga-200.md`; `locustfile.py` | Guardar el id del usuario en la auditoría y hacer cambio y registro en una transacción |
 | R-11 | CORS abierto a cualquier origen | Media | A02 Mala configuración de seguridad | NFR-SEG-5 | 19.628 art. 11 | V-6; `06-dast.md` | Permitir solo el origen del frontend |
 | R-12 | El cierre de sesión no revoca el token; además se guarda en `localStorage` (H-11) | Media | A07 Fallos de autenticación | RF-1.2, NFR-SEG-9, INT-1 | 19.628 art. 11 | V-3; CP-04 | Tokens cortos con refresh token revocable y ruta de logout |
 | R-13 | El registro acepta contraseñas de 6 caracteres | Media | A07 Fallos de autenticación | RF-2.1, RES-4 | 19.628 art. 11 | V-2; CP-61 | Aplicar la política de 12 caracteres en API y formulario |
@@ -49,11 +50,12 @@ Severidad según la escala del apartado 3.8; seguridad clasificada con OWASP Top
 | R-19 | Se llega a exámenes sin pasar por el paciente, y el paciente abre la vista del buscador | Media | A01 Control de acceso roto | ALC-1, NFR-USAB-4, RF-2.2 | 19.628 art. 10 | CP-40, CP-56 | Quitar el menú directo y proteger la ruta `/pacientes` por rol |
 | R-20 | No se valida el dígito verificador del RUT | Media | ISO 25010: adecuación funcional | RF-2.3 | 19.628 art. 9 (exactitud) | CP-07 | Validar el dígito en API y formulario |
 | R-21 | Funciones incompletas: el médico no elimina exámenes, la auditoría no tiene filtros, no se registra sin estado civil ni grupo sanguíneo y el límite de 10 archivos responde 500 | Media | ISO 25010: adecuación funcional | RF-2.3, RF-3.3, RF-4.3 | — | CP-06, CP-15, CP-24, CP-58 | Ajustar la API al ERS y devolver errores 4xx claros |
+| R-26 | Con 200 usuarios los tiempos superan los umbrales: login 12 s, descarga 16 s y subida de 3 PDF 49 s (p95) | Media | ISO 25010: eficiencia de desempeño | NFR-PERF-1, NFR-PERF-3, CA-2 | — | `10-carga-200.md`; `reportes/locust-200-usuarios.html` | Medir en un entorno similar a producción, paginar listados y sacar los documentos de la memoria de la API |
 | R-22 | El frontend no envía CSP, protección contra incrustación ni `X-Content-Type-Options`; la API expone tecnología y detalles de error | Baja | A02 Mala configuración de seguridad | NFR-SEG-5 | — | `06-dast.md` | Cabeceras en nginx y `helmet` en la API |
 | R-23 | Un nombre de archivo sin sanitizar llega a `Content-Disposition` | Baja | A05 Inyección | NFR-SEG-5 | — | CP-28 (`qa/api`) | Codificar el nombre según RFC 6266 |
 | R-24 | El puerto del frontend difiere entre README, compose y `.env` (H-01) | Baja | ISO 25010: mantenibilidad | — | — | `qa/HALLAZGOS.md` | Unificar en 3334 |
 
-**Gráfico 1. Hallazgos por severidad** (Crítica: 2, Alta: 8, Media: 11, Baja: 3; total 24)
+**Gráfico 1. Hallazgos por severidad** (Crítica: 2, Alta: 9, Media: 12, Baja: 3; total 26)
 
 ![Hallazgos por severidad](img/severidad.png)
 
@@ -71,13 +73,14 @@ El orden pone primero el mayor riesgo y, a igual riesgo, el menor esfuerzo. El e
 | 4 | bcrypt, migración de claves y política de 12 caracteres | R-04, R-13 | Alto | Bajo | Inmediato |
 | 5 | TLS con proxy inverso y cabeceras de seguridad | R-03, R-22 | Alto | Medio | Antes de producción |
 | 6 | Actualizar dependencias | R-08 | Alto | Medio | Antes de producción |
-| 7 | Corregir la consulta del examen del paciente | R-09 | Alto | Bajo | Antes de producción |
+| 7 | Corregir la consulta del examen del paciente y la auditoría de usuarios y roles | R-09, R-25 | Alto | Bajo | Antes de producción |
 | 8 | Buscador usable en móvil | R-10 | Alto | Bajo | Antes de producción |
 | 9 | Borrado lógico y política de conservación | R-06 | Alto | Alto | Antes de producción |
 | 10 | Transacción en la subida y auditoría de descargas | R-14, R-15 | Medio | Bajo | Siguiente iteración |
 | 11 | Sesión revocable con refresh token | R-12 | Medio | Alto | Siguiente iteración |
 | 12 | Accesibilidad, mensajes de error, validación de RUT y funciones pendientes | R-18, R-17, R-20, R-21 | Medio | Medio | Siguiente iteración |
 | 13 | Codificar nombres de archivo y unificar puertos | R-23, R-24 | Bajo | Bajo | Cuando se toque el módulo |
+| 14 | Rendimiento con 200 usuarios: paginación, almacenamiento de documentos y nueva medición | R-26 | Medio | Alto | Antes de producción |
 
 ### 7.2 Plan de mantenimiento
 
@@ -98,11 +101,11 @@ La frecuencia, los responsables y los plazos son propuestos; CreaLab debe aproba
 
 ### 8.1 Calidad
 
-Las funciones principales operan: 47 de 64 casos aprueban y el rendimiento cumple los umbrales en el entorno local, que no representa la carga de 200 usuarios exigida (NFR-PERF-3, sin cobertura). Los incumplimientos se concentran en validaciones, manejo de errores, accesibilidad y uso en móvil. El pipeline permite detectar regresiones nuevas sin ocultar los defectos conocidos.
+Las funciones principales operan: 47 de 64 casos aprueban y el rendimiento cumple con la carga ligera de 20 usuarios, pero no con los 200 que exige el ERS (NFR-PERF-3), medidos en un equipo local que no equivale a producción. Los incumplimientos se concentran en validaciones, manejo de errores, accesibilidad y uso en móvil. El pipeline permite detectar regresiones nuevas sin ocultar los defectos conocidos.
 
 ### 8.2 Seguridad
 
-La versión evaluada **no está en condiciones de pasar a producción**: hay 2 hallazgos críticos y 8 altos abiertos, y el criterio de salida exige cero. Mejoró respecto de la versión anterior (la búsqueda por RUT ya exige rol), pero persisten el control de acceso incompleto, las contraseñas en claro y la falta de TLS.
+La versión evaluada **no está en condiciones de pasar a producción**: hay 2 hallazgos críticos y 9 altos abiertos, y el criterio de salida exige cero. Mejoró respecto de la versión anterior (la búsqueda por RUT ya exige rol), pero persisten el control de acceso incompleto, las contraseñas en claro y la falta de TLS.
 
 ### 8.3 Cumplimiento normativo
 

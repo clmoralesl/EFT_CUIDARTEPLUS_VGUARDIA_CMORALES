@@ -117,3 +117,10 @@ qa/node_modules/.bin/playwright test -c qa/casos/playwright.config.mjs
 (escribe datos). Para el secreto por defecto, levantar el backend con `JWT_SECRET` vacío.
 Variables: `API_URL`, `DB_CT`. El gráfico se genera con `python qa/hallazgos/grafico.py`
 (requiere matplotlib).
+
+## Carga de 200 usuarios y anexos
+
+`bash qa/performance/carga_ers.sh` ejecuta la carga del ERS (informativa, entorno desechable); en
+Actions, lanzar la etapa 6 a mano con `carga_ers`. Antes de versionar reportes de Locust, ejecutar
+`python qa/performance/anonimizar.py <reportes .html o .zip>`. Capturas: `capturar_reportes.mjs`, copiado a
+`qa/` para que encuentre sus dependencias.

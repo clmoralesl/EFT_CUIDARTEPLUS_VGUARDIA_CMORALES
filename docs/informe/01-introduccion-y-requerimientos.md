@@ -108,7 +108,7 @@ Fuente: ERS v2.0 (24/06/2026). Cada requisito tiene una categoría principal: **
 |---|---|---|---|
 | NFR-PERF-1 | CRUD simple en menos de 300 ms | NF | CP-31, CP-32, CP-33, CP-34, CP-36 (ver 2.6), CP-37, CP-38 |
 | NFR-PERF-2 | Página principal en menos de 2 s en móvil promedio | NF | CP-35 |
-| NFR-PERF-3 | 200 usuarios concurrentes por defecto | NF | **Sin cobertura** |
+| NFR-PERF-3 | 200 usuarios concurrentes por defecto | NF | Carga de 200 usuarios (issue #32) |
 | NFR-USAB-1 | Tipografía legible, contraste y controles grandes | NF | CP-39, CP-42, CP-43, CP-60 |
 | NFR-USAB-2 | Flujos claros de registro y visualización | NF | **Sin cobertura** |
 | NFR-USAB-3 | Ayuda contextual y errores amigables | NF | CP-41, CP-43, CP-46, CP-55 |

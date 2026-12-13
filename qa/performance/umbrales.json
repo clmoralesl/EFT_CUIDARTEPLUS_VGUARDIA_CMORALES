@@ -1,5 +1,5 @@
 {
-  "_descripcion": "Umbrales de NFR-PERF (issue #9). Carga: 20 usuarios, 5 por segundo, 1 minuto.",
+  "_descripcion": "Umbrales de NFR-PERF (issues #9 y #32). Control del pipeline: 20 usuarios, 5 por segundo, 1 minuto. La carga de 200 usuarios usa los mismos, sin bloquear.",
   "tasa_error_max_pct": 1,
   "p95_max_ms": {
     "POST /autenticacion/login": 1000,
@@ -12,16 +12,80 @@
     "GET /tipo-examen": 300,
     "POST /examenes": 300,
     "POST /documentos 1 PDF [CP-37]": 5000,
-    "POST /documentos 3 PDF [CP-37]": 5000
+    "POST /documentos 3 PDF [CP-37]": 5000,
+    "POST /autenticacion/registro": 1000,
+    "GET /pacientes": 300,
+    "GET /examenes": 300,
+    "GET /examenes/:id": 300,
+    "PUT /examenes/:id": 300,
+    "DELETE /examenes/:id": 300,
+    "GET /tipo-examen/:id": 300,
+    "GET /documentos/examen/:id": 300,
+    "GET /documentos/:id": 5000,
+    "DELETE /documentos/:id": 300,
+    "GET /usuarios": 300,
+    "GET /usuarios/:id": 300,
+    "POST /usuarios": 300,
+    "PUT /usuarios/:id": 300,
+    "DELETE /usuarios/:id [H-13]": 300,
+    "GET /roles": 300,
+    "GET /roles/:id": 300,
+    "POST /roles [H-13]": 300,
+    "PUT /roles/:id [H-13]": 300,
+    "DELETE /roles/:id [H-13]": 300,
+    "GET /auditoria": 300,
+    "POST /auditoria": 300
   },
   "navegador": [
-    { "cp": "CP-32", "nombre": "Puntaje de rendimiento del buscador", "clave": "pacientes_puntaje", "min": 90 },
-    { "cp": "CP-32", "nombre": "LCP del buscador (ms)", "clave": "pacientes_lcp_ms", "max": 2000 },
-    { "cp": "CP-32", "nombre": "Carga de la ficha y exámenes (ms)", "clave": "ficha_ms", "max": 2000 },
-    { "cp": "CP-35", "nombre": "LCP del inicio en móvil (ms)", "clave": "inicio_lcp_ms", "max": 2500 },
-    { "cp": "CP-35", "nombre": "CLS del inicio en móvil", "clave": "inicio_cls", "max": 0.1 },
-    { "cp": "CP-36", "nombre": "Puntaje de accesibilidad del formulario de examen", "clave": "examen_accesibilidad", "min": 90, "defecto_conocido": true, "linea_base": 88 },
-    { "cp": "CP-38", "nombre": "Cambio de vista más lento (ms)", "clave": "alternar_max_ms", "max": 2000 },
-    { "cp": "CP-38", "nombre": "Errores de página al alternar", "clave": "alternar_errores", "max": 0 }
+    {
+      "cp": "CP-32",
+      "nombre": "Puntaje de rendimiento del buscador",
+      "clave": "pacientes_puntaje",
+      "min": 90
+    },
+    {
+      "cp": "CP-32",
+      "nombre": "LCP del buscador (ms)",
+      "clave": "pacientes_lcp_ms",
+      "max": 2000
+    },
+    {
+      "cp": "CP-32",
+      "nombre": "Carga de la ficha y exámenes (ms)",
+      "clave": "ficha_ms",
+      "max": 2000
+    },
+    {
+      "cp": "CP-35",
+      "nombre": "LCP del inicio en móvil (ms)",
+      "clave": "inicio_lcp_ms",
+      "max": 2500
+    },
+    {
+      "cp": "CP-35",
+      "nombre": "CLS del inicio en móvil",
+      "clave": "inicio_cls",
+      "max": 0.1
+    },
+    {
+      "cp": "CP-36",
+      "nombre": "Puntaje de accesibilidad del formulario de examen",
+      "clave": "examen_accesibilidad",
+      "min": 90,
+      "defecto_conocido": true,
+      "linea_base": 88
+    },
+    {
+      "cp": "CP-38",
+      "nombre": "Cambio de vista más lento (ms)",
+      "clave": "alternar_max_ms",
+      "max": 2000
+    },
+    {
+      "cp": "CP-38",
+      "nombre": "Errores de página al alternar",
+      "clave": "alternar_errores",
+      "max": 0
+    }
   ]
 }

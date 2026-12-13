@@ -77,3 +77,9 @@ La API no tiene ruta de logout; el token sigue siendo válido hasta vencer (2 h)
 ## H-12 · Sin TLS y contraseñas en texto plano (alto)
 
 La API solo atiende HTTP (CP-26) y las contraseñas se guardan sin bcrypt. Incumple NFR-SEG-1 y NFR-SEG-2.
+
+## H-13 · Escrituras de usuarios y roles responden 500 y no se auditan (alto)
+
+`DELETE /usuarios/:id` y `POST`, `PUT` y `DELETE /roles` insertan `nombreUsuario` (texto) en
+`auditoria.usuario_id` (numérico). Con token, el cambio se aplica, la respuesta es 500 y no queda
+registro. Comprobado con `POST /roles` y en la carga de Locust. Incumple RF-5.1.

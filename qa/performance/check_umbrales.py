@@ -25,7 +25,7 @@ def fila(cp, nombre, medido, limite, ok, conocido=False):
 lineas += ["### Etapa 6 · Rendimiento", "", "| CP | Medición | Medido | Umbral | Resultado |", "|---|---|---|---|---|"]
 filas = {f["Name"]: f for f in csv.DictReader((salida / "locust_stats.csv").open(encoding="utf-8"))}
 for nombre, maximo in umbrales["p95_max_ms"].items():
-    cp = nombre.split("[")[1].rstrip("]") if "[" in nombre else "Carga"
+    cp = nombre.split("[")[1].rstrip("]") if "[CP" in nombre else "Carga"
     medido = filas.get(nombre)
     if not medido or not int(medido["Request Count"]):
         fila(cp, nombre, "sin peticiones", f"p95 ≤ {maximo} ms", False)
