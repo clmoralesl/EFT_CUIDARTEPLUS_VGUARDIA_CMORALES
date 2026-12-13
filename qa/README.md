@@ -75,3 +75,15 @@ bash qa/zap/escanear.sh
 
 En Docker Desktop definir `ZAP_RED=`, `ZAP_WEB_URL=http://host.docker.internal:3334` y
 `ZAP_API_URL=http://host.docker.internal:4445`. Reportes en `qa/reports/zap/`.
+
+## Rendimiento (Locust y Lighthouse)
+
+Con el entorno completo arriba y **desechable** (crea datos):
+
+```bash
+pip install -r qa/performance/requirements.txt
+bash qa/performance/medir.sh
+```
+
+Umbrales en `qa/performance/umbrales.json`; reportes en `qa/reports/perf/`.
+Variables opcionales: `API_URL` y `WEB_URL`.
