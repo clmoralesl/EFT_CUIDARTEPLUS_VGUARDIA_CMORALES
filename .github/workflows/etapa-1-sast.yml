@@ -74,6 +74,10 @@ jobs:
         if: ${{ !cancelled() && env.SONAR_TOKEN != '' }}
         continue-on-error: true
         uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          # El plan gratuito de SonarCloud solo entrega el Quality Gate en PR y en main: en los
+          # demás casos se envía el análisis sin esperarlo (el gate ya bloqueó en el PR).
+          args: ${{ github.event_name != 'pull_request' && github.ref_name != 'main' && '-Dsonar.qualitygate.wait=false' || '' }}
         env:
           SONAR_HOST_URL: https://sonarcloud.io
 
@@ -84,7 +88,11 @@ jobs:
           SONAR_RESULTADO: ${{ steps.sonar.outcome }}
         run: |
           case "$SONAR_RESULTADO" in
-            success) gate="✅ aprobado" ;;
+            success)
+              gate="✅ aprobado"
+              if [ "$GITHUB_EVENT_NAME" != "pull_request" ] && [ "$GITHUB_REF_NAME" != "main" ]; then
+                gate="ℹ️ análisis enviado; el gate se evalúa en el PR"
+              fi ;;
             failure) gate="❌ no aprobado, o el análisis falló" ;;
             *)       gate="⏭️ omitido (falta SONAR_TOKEN)" ;;
           esac
