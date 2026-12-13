@@ -1,0 +1,64 @@
+# Etapa 6: rendimiento con Locust (API) y Lighthouse (navegador) (issue #9).
+# Falla si se supera un umbral de qa/performance/umbrales.json.
+# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+
+name: "Etapa 6 - Rendimiento (Locust y Lighthouse)"
+
+on:
+  pull_request:
+    branches: [qa]
+  push:
+    branches: [qa]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rendimiento:
+    name: Rendimiento (Locust y Lighthouse)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v5
+
+      - name: Levantar entorno (BD + API + frontend)
+        uses: ./.github/actions/entorno-ci
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+
+      - name: Instalar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: qa/performance/requirements.txt
+
+      - name: Instalar herramientas
+        run: |
+          npm ci --prefix qa
+          qa/node_modules/.bin/playwright install --with-deps chromium
+          pip install -r qa/performance/requirements.txt
+
+      - name: Medir y verificar umbrales
+        run: bash qa/performance/medir.sh
+
+      - name: Guardar reportes (Locust y Lighthouse)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-rendimiento
+          retention-days: 14
+          path: qa/reports/perf/
+
+      - name: Logs del entorno si falla
+        if: ${{ failure() }}
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --no-color --tail 200

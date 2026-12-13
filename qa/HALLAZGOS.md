@@ -54,3 +54,8 @@ Durante el escaneo activo de ZAP la API se cayó repetidamente (20 veces en una 
 `POST /documentos`. El middleware se ejecuta antes de validar el rol (H-05). Con peticiones
 sueltas armadas a mano no se logró reproducir (responden 500), por lo que no se afirma cuál es la
 petición exacta que la provoca. Afecta la disponibilidad de todo el sistema.
+
+## H-08 · El formulario de examen no alcanza el nivel de accesibilidad exigido (medio)
+
+Lighthouse le da 88 puntos (umbral 90, CP-36): campos sin nombre accesible (`aria-input-field-name`,
+`label`) y contraste insuficiente (`color-contrast`).
