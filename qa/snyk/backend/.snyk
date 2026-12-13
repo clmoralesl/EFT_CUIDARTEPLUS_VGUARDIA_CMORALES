@@ -1,5 +1,96 @@
-# Excepciones de Snyk para BACKEND. Cada una lleva reason y expires.
-# Se completa a partir del primer reporte sin excepciones (issue #5).
+# Excepciones de Snyk para BACKEND (issue #5). Linea base de la version EFT.
+# No son una aceptacion definitiva: al vencer, Snyk vuelve a bloquear. No se actualizan
+# dependencias porque el codigo base no se modifica; la correccion queda como recomendacion.
 version: v1.25.0
-ignore: {}
+ignore:
+  SNYK-JS-QS-14724253:
+    - "*":
+        reason: "Linea base EFT: high en qs@6.13.0 via express@4.21.2 (Allocation of Resources Without Limits or Throttling). La API procesa parametros de clientes. Prioridad 2. Corregida en 6.14.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-10185675:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Missing Release of Memory after Effective Lifetime). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.0.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-10299078:
+    - "*":
+        reason: "Linea base EFT: critical en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Uncaught Exception). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.0.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-15365918:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Incomplete Cleanup). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.1.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-19432021:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Uncaught Exception). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.3.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-QS-20943482:
+    - "*":
+        reason: "Linea base EFT: high en qs@6.13.0 via express@4.21.2 (Uncaught Exception). La API procesa parametros de clientes. Prioridad 2. Corregida en 6.16.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-10773732:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Uncaught Exception). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.0.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-15417528:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Uncontrolled Recursion). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.1.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-19432134:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Race Condition). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.3.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-QS-15268416:
+    - "*":
+        reason: "Linea base EFT: high en qs@6.13.0 via express@4.21.2 (Allocation of Resources Without Limits or Throttling). La API procesa parametros de clientes. Prioridad 2. Corregida en 6.14.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-BODYPARSER-21431495:
+    - "*":
+        reason: "Linea base EFT: high en body-parser@1.20.3 via express@4.21.2 (Uncaught Exception). La API procesa JSON de clientes. Prioridad 2. Corregida en 1.20.9, 2.4.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-JWS-14188253:
+    - "*":
+        reason: "Linea base EFT: high en jws@3.2.2 via jsonwebtoken@9.0.2 (Improper Verification of Cryptographic Signature). Firma de los JWT de sesion. Prioridad 1. Corregida en 3.2.3, 4.0.1."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-10185673:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Uncaught Exception). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.0.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-15365916:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Missing Release of Resource after Effective Lifetime). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.1.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-17342512:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Uncontrolled Recursion). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.2.0, 3.0.0-alpha.2."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-19432131:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Denial of Service (DoS)). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.3.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-MULTER-19432136:
+    - "*":
+        reason: "Linea base EFT: high en multer@1.4.5-lts.2 via multer@1.4.5-lts.2 (Denial of Service (DoS)). Exposicion relevante: recibe los PDF y procesa la carga antes de verificar el rol (H-05). Prioridad 1. Corregida en 2.3.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
+  SNYK-JS-PROXYADDR-19812342:
+    - "*":
+        reason: "Linea base EFT: critical en proxy-addr@2.0.7 via express@4.21.2 (User Impersonation). La app no configura trust proxy (express). Prioridad 2. Corregida en 2.0.8."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-13T00:00:00.000Z
 patch: {}

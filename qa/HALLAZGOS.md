@@ -32,3 +32,10 @@ Incumple NFR-SEG-4.
 
 Exámenes, documentos, pacientes y usuarios se borran con `DELETE`. Incumple el criterio de
 eliminación lógica de RF-3 (revisión de código).
+
+## H-05 · La carga de archivos se procesa antes de verificar el rol
+
+En `POST /documentos`, `upload.array` (multer, en memoria) se ejecuta antes de `requireRole`
+(`BACKEND/src/routes/documentos.js`), por lo que una petición sin token llega a cargarse en
+memoria (hasta 10 × 10 MB). Con las vulnerabilidades de denegación de servicio de multer 1.x
+informadas por Snyk, aumenta el riesgo. Identificado por revisión de código; no se ha ejecutado.
