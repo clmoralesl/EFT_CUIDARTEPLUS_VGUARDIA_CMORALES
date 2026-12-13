@@ -1,0 +1,62 @@
+# Etapa 3: pruebas de la API con Vitest + Supertest contra PostgreSQL real, con cobertura (issue #6).
+# La API corre como proceso aparte bajo c8. Los defectos conocidos usan it.fails: no bloquean, y
+# avisan si alguien los corrige. Cualquier otra prueba que falle bloquea la etapa.
+# En PR y push a qa la llama la etapa 1 (SAST), que necesita la cobertura para SonarCloud.
+
+name: "Etapa 3 - Pruebas de API (Vitest)"
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: Pruebas de API (Vitest + Supertest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PORT_POSTGRES: 15443
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15443/cuidarteplus
+      JWT_SECRET: ci-only-jwt-secret-not-for-production
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v5
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            BACKEND/package-lock.json
+            qa/package-lock.json
+
+      - name: Instalar dependencias
+        run: |
+          npm ci --prefix BACKEND
+          npm ci --prefix qa
+
+      # La misma base que usa Docker Compose en local (dump de prueba)
+      - name: Levantar PostgreSQL
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --wait cuidarteplus-postgres-et
+
+      - name: Ejecutar pruebas de API
+        run: npm --prefix qa run test:api
+
+      - name: Guardar reportes (JUnit + cobertura)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-api
+          retention-days: 14
+          path: |
+            qa/reports/junit.xml
+            qa/reports/coverage/
+
+      - name: Resumen
+        if: ${{ !cancelled() }}
+        run: node qa/api/resumen.js >> "$GITHUB_STEP_SUMMARY"

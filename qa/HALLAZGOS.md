@@ -21,7 +21,8 @@ Los defectos se documentan, no se corrigen.
 - `POST`, `PUT` y `DELETE /roles` no verifican token; `GET /roles` responde 200 sin token (comprobado).
 - `POST /usuarios` exige token pero no rol admin, y acepta `rol_id`.
 
-Las escrituras se identificaron **por revisión de código y no se han ejecutado**.
+Comprobado con las pruebas de API (base desechable): sin token se crea un rol y se elimina un
+usuario, y un paciente puede crear un administrador.
 Incumple NFR-SEG-4.
 
 ## H-03 · La descarga de documentos no se audita
@@ -39,3 +40,9 @@ En `POST /documentos`, `upload.array` (multer, en memoria) se ejecuta antes de `
 (`BACKEND/src/routes/documentos.js`), por lo que una petición sin token llega a cargarse en
 memoria (hasta 10 × 10 MB). Con las vulnerabilidades de denegación de servicio de multer 1.x
 informadas por Snyk, aumenta el riesgo. Identificado por revisión de código; no se ha ejecutado.
+
+## H-06 · El paciente no puede abrir un examen por id (error 500)
+
+`GET /examenes/:id` con rol paciente agrega `AND em.paciente_id = $2` después de `GROUP BY`
+(`BACKEND/src/routes/examenes.js`), lo que genera SQL inválido. Incumple RF-4.1. Comprobado con
+las pruebas de API. La respuesta de error además devuelve el mensaje interno de la base.
