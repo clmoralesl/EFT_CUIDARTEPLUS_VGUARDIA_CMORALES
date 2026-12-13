@@ -35,14 +35,12 @@ Los documentos PDF se guardan como binario dentro de la base de datos (`document
 
 La **calidad** asegura que el sistema haga lo que el usuario necesita y lo haga bien; la **seguridad** protege la confidencialidad, integridad y disponibilidad de la información; el **cumplimiento legal** fija obligaciones que el sistema debe satisfacer aunque nadie las pida como función. Los tres se incorporan desde los requisitos y se verifican en cada iteración, porque corregir tarde un fallo sobre datos de salud tiene un costo que incluye el daño a las personas y la responsabilidad del prestador.
 
-| Ejemplo observado en Cuidarte+ | Calidad | Seguridad | Cumplimiento legal |
+| Ejemplo de riesgo en Cuidarte+ | Calidad | Seguridad | Cumplimiento legal |
 |---|---|---|---|
-| Contraseñas guardadas en texto plano | Incumple NFR-SEG-2 | Una fuga de la base expone todas las cuentas | Falta de diligencia en el cuidado de los datos (art. 11, Ley 19.628) |
-| Eliminar usuarios o administrar roles no exige token | Incumple NFR-SEG-4 y RF-2.8 | Cualquiera puede borrar cuentas | Tratamiento no autorizado de datos (art. 4, Ley 19.628) |
-| La descarga de documentos no se audita | Incumple RF-5.1 | No se puede reconstruir quién accedió | No permite demostrar la reserva de la ficha clínica (art. 13, Ley 20.584) |
+| Contraseñas guardadas sin cifrar | Incumple NFR-SEG-2 | Una fuga de la base expone todas las cuentas | Falta de diligencia en el cuidado de los datos (art. 11, Ley 19.628) |
+| Operaciones de usuarios y roles sin control de acceso | Incumple NFR-SEG-4 y RF-2.8 | Cualquiera puede borrar cuentas | Tratamiento no autorizado de datos (art. 4, Ley 19.628) |
+| Descarga de documentos sin registro de auditoría | Incumple RF-5.1 | No se puede reconstruir quién accedió | No permite demostrar la reserva de la ficha clínica (art. 13, Ley 20.584) |
 | Flujo de acceso desde el paciente (búsqueda por RUT) | Mejora la usabilidad (NFR-USAB-4) | Reduce la exposición de listados | Favorece acotar el acceso a lo necesario |
-
-Estos ejemplos provienen de revisión de código. La ejecución de pruebas que los confirma corresponde a los apartados 5 y 6.
 
 ## 2. Clasificación de requerimientos
 
@@ -142,13 +140,15 @@ Fuente: ERS v2.0 (24/06/2026). Cada requisito tiene una categoría principal: **
 3. **CP-36** (accesibilidad) está asociado a NFR-PERF-1; corresponde a NFR-USAB-1.
 4. **TLS** aparece escrito como "TSL".
 
-## Matriz legal y trazabilidad
+### 2.7 Matriz legal y trazabilidad
 
-### Estado de vigencia (verificado en BCN Ley Chile el 12/12/2026)
+#### Estado de vigencia (verificado en BCN Ley Chile el 12/12/2026)
 
 - **Ley 19.628:** vigente en su texto anterior a la reforma.
 - **Ley 20.584:** vigente; sus artículos 12 y 13 fueron modificados por la Ley 21.668 (28/05/2024).
 - **Ley 21.719:** publicada el 13/12/2024, **rige desde el 15/10/2027**. La Ley 21.855 (23/11/2026) postergó la fecha original del 01/12/2026. Hoy no es exigible, pero se incluye para preparar la adecuación.
+
+#### Matriz de obligaciones, requisitos y casos
 
 | Norma | Obligación (resumen) | Requisitos | Casos de prueba |
 |---|---|---|---|
@@ -170,7 +170,7 @@ Fuente: ERS v2.0 (24/06/2026). Cada requisito tiene una categoría principal: **
 | Art. 15 ter | Evaluación de impacto en protección de datos | Sin requisito en el ERS | **Sin cobertura** |
 | Art. 16 bis | Datos de salud: solo para fines de las leyes sanitarias, con las reglas de consentimiento | NFR-SEG-8 | CP-30 (**consentimiento sin cobertura**) |
 
-### Observaciones para el diseño de pruebas
+#### Observaciones para el diseño de pruebas
 
 - **RB-3 frente al art. 13 de la Ley 20.584:** el ERS permite que un médico vea la información de cualquier paciente; la ley restringe el acceso al personal vinculado a la atención. Es un riesgo de cumplimiento del propio requisito.
 - **Conservación frente a borrado:** la aplicación elimina físicamente exámenes, documentos y pacientes, lo que choca con CA-1 y con la conservación de 15 años.

@@ -7,7 +7,7 @@
 - **Casos de prueba:** 64 ejecutados (61 de la v11 y 3 nuevos), 47 aprobados, 17 fallados, 0 bloqueados. Los 19 casos manuales asistidos tienen revisión humana pendiente.
 - **Pruebas automatizadas:** 72 de API (54 pasan, 18 defectos conocidos, 68,8 % de líneas cubiertas) y 16 E2E (13 pasan, 3 defectos conocidos).
 - **Análisis:** ESLint, 36 hallazgos en la línea base; Snyk, 27 vulnerabilidades en el backend y 67 en el frontend en el primer análisis; ZAP, sin alertas de nivel FAIL.
-- **Rendimiento:** con 20 usuarios y la carga inicial, CRUD bajo 300 ms (p95). Con 200 usuarios y las 32 operaciones de la API, ninguna medición cumple (p95 global 4,7 s; `10-carga-200.md`). La accesibilidad del formulario de examen queda en 88 de 90.
+- **Rendimiento:** con 20 usuarios, el control del pipeline cumple salvo el borrado de documentos (R-27). Con 200 usuarios y las 32 operaciones de la API, ninguna medición cumple (p95 global 4,7 s; `10-carga-200.md`). La accesibilidad del formulario de examen queda en 88 de 90.
 
 ### 6.2 Sospechas verificadas
 
@@ -59,6 +59,53 @@ Severidad según la escala del apartado 3.8; seguridad clasificada con OWASP Top
 **Gráfico 1. Hallazgos por severidad** (Crítica: 2, Alta: 9, Media: 12, Baja: 4; total 27)
 
 ![Hallazgos por severidad](img/severidad.png)
+
+### 6.4 Análisis de las alertas de OWASP ZAP
+
+| Alerta | Dónde | Análisis |
+|---|---|---|
+| Cross-Domain Misconfiguration | API | Real: cualquier sitio puede llamar a la API. Lo atenúa que el token viaja en cabecera y no en cookie |
+| HTTP Only Site | API | Real en este despliegue: no hay TLS |
+| CSP Header Not Set | Frontend | Real: amplía el impacto de un XSS, con el token guardado en el navegador |
+| Missing Anti-clickjacking Header | Frontend | Real: la aplicación se puede incrustar en otro sitio |
+| Sub Resource Integrity Attribute Missing | Frontend | Aceptada, riesgo bajo: hojas de Google Fonts que no admiten SRI |
+
+Durante el escaneo activo la API se cayó repetidamente por una petición multipart mal formada (R-02). Las reglas por rol no las detecta ZAP y se probaron aparte.
+
+### 6.5 Rendimiento
+
+| Indicador | 20 usuarios (control) | 200 usuarios (ERS) |
+|---|---|---|
+| Duración | 1 minuto | 5 minutos |
+| Operaciones de la API | 32 | 32 |
+| Cumplimiento de umbrales | Cumple en integración continua, salvo el borrado de documentos | No cumple ninguna de las 33 mediciones |
+| Subida de 3 PDF (p95) | 0,33 s | 49 s |
+| Descarga de un documento (p95) | 0,12 s | 16 s |
+| Inicio de sesión (p95) | 0,07 s | 12 s |
+
+Con 200 usuarios el p95 global fue de 4,7 s. Los valores de 20 usuarios corresponden a integración continua y los de 200 a un equipo local (16 CPU, 8 GB), por lo que no son directamente comparables. Con 200 usuarios se cortaron además 27 conexiones; la API no se reinició.
+
+### 6.6 Capturas de las pruebas
+
+![CP-03. Contraseña almacenada en texto plano](../../qa/evidencias/casos/CP-03.png)
+
+![CP-26. Inicio de sesión sin TLS](../../qa/evidencias/manuales/CP-26.png)
+
+![CP-30. Accesos de un paciente a datos ajenos y error 500 en su propio examen](../../qa/evidencias/manuales/CP-30.png)
+
+![CP-56. El paciente abre el buscador de pacientes](../../qa/evidencias/casos/CP-56.png)
+
+![CP-40. Acceso directo a los exámenes](../../qa/evidencias/manuales/CP-40-acceso-directo.png)
+
+![CP-61. Cuenta creada con una contraseña débil](../../qa/evidencias/casos/CP-61.png)
+
+![CP-45. Sin conexión, informa que el paciente no existe](../../qa/evidencias/manuales/CP-45.png)
+
+![CP-46. Mensaje con el backend detenido](../../qa/evidencias/manuales/CP-46.png)
+
+![CP-51. Campo de búsqueda colapsado en un móvil vertical](../../qa/evidencias/manuales/CP-51-iphone14pro-ficha.png)
+
+![CP-57. Carga de varios documentos](../../qa/evidencias/casos/CP-57.png)
 
 ## 7. Propuesta de mejora
 

@@ -1,10 +1,12 @@
 # Informe EFT · Apartado 3: Ajustes del plan de pruebas
 
-## 3.1 Introducción
+## 3. Ajustes del plan de pruebas
+
+### 3.1 Introducción
 
 Este plan actualiza el control de calidad, seguridad y cumplimiento de Cuidarte+ para la versión EFT. Los cambios que lo motivan son la búsqueda de pacientes por RUT, el acceso a exámenes desde el paciente, la carga de hasta 10 documentos PDF y el control de acceso por rol (ERS v2.0). La trazabilidad requisito, norma y caso de prueba está en el apartado 2.
 
-## 3.2 Alcance
+### 3.2 Alcance
 
 | Dentro | Fuera |
 |---|---|
@@ -14,7 +16,7 @@ Este plan actualiza el control de calidad, seguridad y cumplimiento de Cuidarte+
 | Verificación técnica frente a las Leyes 19.628, 20.584 y 21.719 | Dictamen o certificación legal |
 | Datos ficticios | Datos reales de pacientes |
 
-## 3.3 Objetivos
+### 3.3 Objetivos
 
 1. Comprobar que las funciones del ERS v2.0 operan según lo especificado.
 2. Detectar vulnerabilidades en código, dependencias y aplicación en ejecución, sobre todo de control de acceso a datos de salud.
@@ -22,7 +24,7 @@ Este plan actualiza el control de calidad, seguridad y cumplimiento de Cuidarte+
 4. Relacionar cada hallazgo con un requisito, una norma y una severidad.
 5. Automatizar la regresión y bloquear los defectos nuevos antes de integrarlos en `qa`.
 
-## 3.4 Estrategia
+### 3.4 Estrategia
 
 - **Basada en riesgo:** primero control de acceso, autenticación, documentos clínicos y auditoría.
 - **Por niveles:** análisis estático → API → interfaz (E2E) → análisis dinámico y rendimiento → pruebas manuales.
@@ -30,7 +32,7 @@ Este plan actualiza el control de calidad, seguridad y cumplimiento de Cuidarte+
 - **Entorno efímero:** cada ejecución de CI levanta una base nueva con el dump de prueba.
 - **Bloquear solo lo nuevo:** los defectos existentes se registran como línea base y se reportan; una etapa falla ante un defecto nuevo o si no puede ejecutarse. La línea base **no significa aceptación**: esos defectos siguen abiertos.
 
-## 3.5 Tipos de prueba
+### 3.5 Tipos de prueba
 
 Cada caso tiene un tipo principal, por lo que la suma es 61.
 
@@ -49,13 +51,13 @@ Cada caso tiene un tipo principal, por lo que la suma es 61.
 | Compatibilidad | Funcionar en navegadores y pantallas objetivo | Chrome, Firefox, Edge, vista adaptable | CP-48, 49, 50, 51, 52 | Flujos principales sin fallos de diseño ni de función |
 | Regresión | Confirmar que los cambios no reabren defectos y que las correcciones se mantienen | Pipeline (Vitest y Playwright) | Transversal: CP-01, 05, 17, 18, 53, 56, 57 (no suman) | 100 % de la suite automática en verde; los fallos conocidos quedan marcados |
 
-El umbral de Lighthouse (90) y el de errores (1 %) son metas de este plan; el ERS no los fija. Los 200 usuarios concurrentes de NFR-PERF-3 se medirán con una carga adicional informativa, aparte de la carga ligera del pipeline (20 usuarios).
+El umbral de Lighthouse (90) y el de errores (1 %) son metas de este plan; el ERS no los fija. Los 200 usuarios concurrentes de NFR-PERF-3 se miden con una carga adicional informativa de 5 minutos, aparte de la carga ligera del pipeline (20 usuarios). Ambas cargas cubren las 32 operaciones de la API.
 
-### Casos nuevos para vacíos de cobertura (se diseñan en el apartado 4)
+#### Casos nuevos
 
-Usuarios y roles sin token o con rol indebido (H-02), RF-2.6 y RF-2.8, auditoría de la descarga (H-03), eliminación lógica (H-04), cifrado en reposo, CSRF, archivo mayor de 10 MB, tipo de archivo falsificado y refresh token.
+Se agregan casos para la búsqueda por RUT, la carga múltiple, la columna de documentos, el selector de tipo de examen, la política de contraseñas, el tamaño y tipo real de los archivos y el acceso sin sesión a documentos (apartado 4).
 
-## 3.6 Enfoques de seguridad
+### 3.6 Enfoques de seguridad
 
 | Enfoque | Herramienta | Qué detecta | Qué no detecta |
 |---|---|---|---|
@@ -64,9 +66,9 @@ Usuarios y roles sin token o con rol indebido (H-02), RF-2.6 y RF-2.8, auditorí
 | DAST (aplicación en ejecución) | OWASP ZAP: baseline sobre el frontend y API scan sobre `openapi.json` | Cabeceras faltantes, CORS, inyecciones y exposición de información | Rutas no descritas y reglas de negocio por rol |
 | Manual | Supertest, Caido, revisión de código | Control de acceso, sesiones, lógica de negocio | No escala ni se repite solo |
 
-Los cuatro son complementarios: H-02 (endpoints sin control de acceso) se encontró por revisión manual.
+Los cuatro son complementarios: lo que no detecta uno queda cubierto por otro.
 
-## 3.7 Criterios
+### 3.7 Criterios
 
 | Momento | Criterio medible |
 |---|---|
@@ -78,7 +80,7 @@ Los cuatro son complementarios: H-02 (endpoints sin control de acceso) se encont
 
 La salida cierra el ciclo de pruebas, no aprueba el producto. **El pase a producción** exigiría además 0 hallazgos críticos o altos abiertos (criterio del ERS: pruebas de penetración sin hallazgos críticos).
 
-## 3.8 Severidad de hallazgos y estándares
+### 3.8 Severidad de hallazgos y estándares
 
 | Severidad | Definición | Ejemplo | Acción |
 |---|---|---|---|
@@ -89,9 +91,7 @@ La salida cierra el ciclo de pruebas, no aprueba el producto. **El pase a produc
 
 Los hallazgos de seguridad se clasifican con **OWASP Top 10:2025** (por ejemplo, A01 control de acceso roto, A04 fallos criptográficos, A07 fallos de autenticación y A09 fallos de registro y alerta). La calidad se evalúa con **ISO/IEC 25010:2023**: adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción (usabilidad y accesibilidad), fiabilidad, seguridad, mantenibilidad, flexibilidad y protección (safety).
 
-## 3.9 Pipeline y quality gates
-
-Diseño objetivo; se implementa en los pasos 4 a 10.
+### 3.9 Pipeline y quality gates
 
 ```mermaid
 flowchart LR
@@ -109,7 +109,7 @@ flowchart LR
 
 En un PR el despliegue es un ensayo sin aprobación; en `qa` espera a un revisor. La rama `qa` solo admite cambios por PR.
 
-## 3.10 Recursos
+### 3.10 Recursos
 
 | Recurso | Detalle |
 |---|---|
@@ -119,20 +119,20 @@ En un PR el despliegue es un ensayo sin aprobación; en `qa` espera a un revisor
 | Datos | Dump de prueba y las cuentas admin, médico y paciente |
 | Gestión de casos | Planilla v11 (no se usa SquashTM) |
 
-## 3.11 Cronograma y responsables
+### 3.11 Cronograma y responsables
 
-Las fases siguen el orden de dependencias de los 15 issues. La entrega es en las semanas 17 y 18 del semestre.
+Las fases siguen el orden de dependencias de las tareas. La entrega es en las semanas 17 y 18 del semestre.
 
-| Fase | Issues | Entregable | Depende de | Responsable | Plazo |
-|---|---|---|---|---|---|
-| 1. Base y análisis | 1–3 | Entorno de CI, requisitos, plan | — | Por asignar | Semana 1 |
-| 2. Análisis y automatización | 4–7 | SAST, SCA, API, E2E | 1 | Por asignar | Semana 2 |
-| 3. Pruebas dinámicas y orquestación | 8–10 | DAST, rendimiento, pipeline | 4–7 | Por asignar | Semana 2 |
-| 4. Ejecución | 11–12 | Pruebas manuales y 61 casos | 3, 6, 7, 9 | Por asignar | Semana 3 |
-| 5. Análisis e informe | 13–14 | Hallazgos, mejoras, PDF | 4–12 | Por asignar | Semana 4 (antes de la entrega) |
-| 6. Presentación | 15 | Diapositivas y ensayo | 14 | Todos | Semana 4 |
+| Fase | Entregable | Depende de | Responsable | Plazo |
+|---|---|---|---|---|
+| 1. Base y análisis | Entorno de CI, requisitos, plan | — | Equipo | Semana 1 |
+| 2. Análisis y automatización | SAST, SCA, API, E2E | Fase 1 | Equipo | Semana 2 |
+| 3. Pruebas dinámicas y orquestación | DAST, rendimiento, pipeline | Fase 2 | Equipo | Semana 2 |
+| 4. Ejecución | Pruebas manuales y casos de la planilla | Fases 2 y 3 | Equipo | Semana 3 |
+| 5. Análisis e informe | Hallazgos, mejoras, informe | Fase 4 | Equipo | Semana 4 |
+| 6. Presentación | Diapositivas y ensayo | Fase 5 | Equipo | Semana 4 |
 
-## 3.12 Riesgos del plan
+### 3.12 Riesgos del plan
 
 | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|
