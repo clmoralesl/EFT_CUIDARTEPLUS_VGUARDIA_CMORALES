@@ -54,8 +54,9 @@ Severidad según la escala del apartado 3.8; seguridad clasificada con OWASP Top
 | R-22 | El frontend no envía CSP, protección contra incrustación ni `X-Content-Type-Options`; la API expone tecnología y detalles de error | Baja | A02 Mala configuración de seguridad | NFR-SEG-5 | — | `06-dast.md` | Cabeceras en nginx y `helmet` en la API |
 | R-23 | Un nombre de archivo sin sanitizar llega a `Content-Disposition` | Baja | A05 Inyección | NFR-SEG-5 | — | CP-28 (`qa/api`) | Codificar el nombre según RFC 6266 |
 | R-24 | El puerto del frontend difiere entre README, compose y `.env` (H-01) | Baja | ISO 25010: mantenibilidad | — | — | `qa/HALLAZGOS.md` | Unificar en 3334 |
+| R-27 | Eliminar un documento tarda más de 300 ms: el borrado devuelve el PDF completo desde la base (H-14) | Baja | ISO 25010: eficiencia de desempeño | NFR-PERF-1 | — | Pipeline del PR 33 (p95 400 ms) | Devolver solo el id (`RETURNING id`) |
 
-**Gráfico 1. Hallazgos por severidad** (Crítica: 2, Alta: 9, Media: 12, Baja: 3; total 26)
+**Gráfico 1. Hallazgos por severidad** (Crítica: 2, Alta: 9, Media: 12, Baja: 4; total 27)
 
 ![Hallazgos por severidad](img/severidad.png)
 
@@ -79,7 +80,7 @@ El orden pone primero el mayor riesgo y, a igual riesgo, el menor esfuerzo. El e
 | 10 | Transacción en la subida y auditoría de descargas | R-14, R-15 | Medio | Bajo | Siguiente iteración |
 | 11 | Sesión revocable con refresh token | R-12 | Medio | Alto | Siguiente iteración |
 | 12 | Accesibilidad, mensajes de error, validación de RUT y funciones pendientes | R-18, R-17, R-20, R-21 | Medio | Medio | Siguiente iteración |
-| 13 | Codificar nombres de archivo y unificar puertos | R-23, R-24 | Bajo | Bajo | Cuando se toque el módulo |
+| 13 | Codificar nombres de archivo, unificar puertos y no devolver el PDF al borrar | R-23, R-24, R-27 | Bajo | Bajo | Cuando se toque el módulo |
 | 14 | Rendimiento con 200 usuarios: paginación, almacenamiento de documentos y nueva medición | R-26 | Medio | Alto | Antes de producción |
 
 ### 7.2 Plan de mantenimiento

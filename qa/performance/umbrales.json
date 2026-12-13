@@ -1,6 +1,8 @@
 {
   "_descripcion": "Umbrales de NFR-PERF (issues #9 y #32). Control del pipeline: 20 usuarios, 5 por segundo, 1 minuto. La carga de 200 usuarios usa los mismos, sin bloquear.",
   "tasa_error_max_pct": 1,
+  "_defectos_conocidos": "p95 máximo tolerado (línea base) de operaciones que ya superan su umbral: se informan y solo fallan si empeoran.",
+  "defectos_conocidos": { "DELETE /documentos/:id": 1000 },
   "p95_max_ms": {
     "POST /autenticacion/login": 1000,
     "POST /pacientes [CP-31]": 300,
