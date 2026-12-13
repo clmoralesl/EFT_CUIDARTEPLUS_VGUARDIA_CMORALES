@@ -51,3 +51,16 @@ npm --prefix qa run test:api
 
 La API se levanta sola en el puerto 4100 bajo `c8`; los reportes quedan en `qa/reports/`.
 Variables opcionales: `DATABASE_URL`, `QA_API_PORT`, `QA_CIERRE_PORT`.
+
+## Pruebas E2E
+
+Requieren el entorno completo arriba (usan `http://localhost:3334`; crean datos).
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+qa/node_modules/.bin/playwright install chromium
+npm --prefix qa run test:e2e
+```
+
+Reporte HTML con capturas en `qa/reports/playwright/`. Variables opcionales: `E2E_BASE_URL`,
+`E2E_<ROL>_USER` y `E2E_<ROL>_PASSWORD`.
