@@ -94,3 +94,9 @@ Variables opcionales: `API_URL` y `WEB_URL`.
 DAST y Rendimiento → Deploy. El job **Resumen del pipeline** falla si alguna etapa no pasa.
 En `qa` el deploy espera la aprobación del environment `qa`; en un PR corre como ensayo.
 Secretos: `SONAR_TOKEN` y `SNYK_TOKEN`.
+
+## Pruebas no funcionales asistidas
+
+`qa/manual/ejecutar.mjs` ejecuta CP-26 a CP-30 y CP-39 a CP-52 y deja las capturas en
+`qa/evidencias/manuales/`. Requiere Chrome, Edge y Firefox instalados y un entorno **desechable**
+(detiene el backend y crea datos). Variables: `API_URL`, `WEB_URL`, `BACKEND_CT`, `DB_CT`, `FIREFOX`.
