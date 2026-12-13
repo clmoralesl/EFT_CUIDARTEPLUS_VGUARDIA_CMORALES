@@ -7,7 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "test:api": "cd .. && vitest run -c qa/api/vitest.config.mjs"
+    "test:api": "cd .. && vitest run -c qa/api/vitest.config.mjs",
+    "test:e2e": "cd .. && playwright test -c qa/e2e/playwright.config.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

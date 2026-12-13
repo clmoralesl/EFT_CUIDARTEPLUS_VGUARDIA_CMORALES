@@ -1,0 +1,70 @@
+# Etapa 4: pruebas E2E de la interfaz con Playwright en Chromium (issue #7).
+# Los defectos conocidos usan test.fail: no bloquean y avisan si alguien los corrige.
+# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+
+name: "Etapa 4 - E2E (Playwright)"
+
+on:
+  pull_request:
+    branches: [qa]
+  push:
+    branches: [qa]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: true
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v5
+
+      - name: Levantar entorno (BD + API + frontend)
+        uses: ./.github/actions/entorno-ci
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm ci --prefix qa
+          qa/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Ejecutar pruebas E2E
+        run: npm --prefix qa run test:e2e
+
+      - name: Guardar reporte Playwright (con capturas y trazas)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-playwright
+          retention-days: 14
+          path: |
+            qa/reports/playwright/
+            qa/reports/e2e-junit.xml
+
+      - name: Resumen
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "### Etapa 4 · Pruebas E2E"
+            grep -o '<testsuites [^>]*>' qa/reports/e2e-junit.xml | grep -oE '(tests|failures|errors|skipped)="[0-9]+"' | tr '\n' ' ' || echo "Sin reporte JUnit."
+            echo
+            echo "Reporte HTML con capturas en el artefacto **reporte-playwright**."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Logs del entorno si falla
+        if: ${{ failure() }}
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --no-color --tail 200
