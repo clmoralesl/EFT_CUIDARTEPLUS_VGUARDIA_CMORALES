@@ -7,6 +7,11 @@ name: "Etapa 6 - Rendimiento (Locust y Lighthouse)"
 on:
   workflow_call:
   workflow_dispatch:
+    inputs:
+      carga_ers:
+        description: "Además, carga informativa de 200 usuarios (5 min)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,13 +52,18 @@ jobs:
       - name: Medir y verificar umbrales
         run: bash qa/performance/medir.sh
 
+      - name: Carga del ERS con 200 usuarios (informativa)
+        if: ${{ !cancelled() && inputs.carga_ers }}
+        continue-on-error: true
+        run: bash qa/performance/carga_ers.sh
+
       - name: Guardar reportes (Locust y Lighthouse)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: reporte-rendimiento
           retention-days: 14
-          path: qa/reports/perf/
+          path: qa/reports/perf*/
 
       - name: Logs del entorno si falla
         if: ${{ failure() }}

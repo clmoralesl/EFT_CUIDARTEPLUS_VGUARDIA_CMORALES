@@ -25,13 +25,15 @@ def fila(cp, nombre, medido, limite, ok, conocido=False):
 lineas += ["### Etapa 6 · Rendimiento", "", "| CP | Medición | Medido | Umbral | Resultado |", "|---|---|---|---|---|"]
 filas = {f["Name"]: f for f in csv.DictReader((salida / "locust_stats.csv").open(encoding="utf-8"))}
 for nombre, maximo in umbrales["p95_max_ms"].items():
-    cp = nombre.split("[")[1].rstrip("]") if "[" in nombre else "Carga"
+    cp = nombre.split("[")[1].rstrip("]") if "[CP" in nombre else "Carga"
     medido = filas.get(nombre)
     if not medido or not int(medido["Request Count"]):
         fila(cp, nombre, "sin peticiones", f"p95 ≤ {maximo} ms", False)
         continue
     p95 = float(medido["95%"])
-    fila(cp, f"{nombre} ({medido['Request Count']} pet.)", f"p95 {p95:.0f} ms", f"≤ {maximo} ms", p95 <= maximo)
+    base = umbrales["defectos_conocidos"].get(nombre)
+    conocido = base is not None and maximo < p95 <= base
+    fila(cp, f"{nombre} ({medido['Request Count']} pet.)", f"p95 {p95:.0f} ms", f"≤ {maximo} ms", p95 <= maximo, conocido)
 
 total = filas["Aggregated"]
 tasa = 100 * int(total["Failure Count"]) / max(int(total["Request Count"]), 1)

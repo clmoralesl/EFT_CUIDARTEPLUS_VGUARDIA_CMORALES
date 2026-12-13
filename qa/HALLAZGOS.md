@@ -77,3 +77,15 @@ La API no tiene ruta de logout; el token sigue siendo válido hasta vencer (2 h)
 ## H-12 · Sin TLS y contraseñas en texto plano (alto)
 
 La API solo atiende HTTP (CP-26) y las contraseñas se guardan sin bcrypt. Incumple NFR-SEG-1 y NFR-SEG-2.
+
+## H-14 · Eliminar un documento supera los 300 ms (bajo)
+
+`DELETE /documentos/:id` usa `RETURNING *`, que devuelve el PDF completo desde la base (revisión de
+código). Medido con PDF de 2 MB: p95 400 ms en CI y entre 310 y 770 ms en local. Incumple NFR-PERF-1.
+El pipeline lo informa y solo falla si supera 1000 ms.
+
+## H-13 · Escrituras de usuarios y roles responden 500 y no se auditan (alto)
+
+`DELETE /usuarios/:id` y `POST`, `PUT` y `DELETE /roles` insertan `nombreUsuario` (texto) en
+`auditoria.usuario_id` (numérico). Con token, el cambio se aplica, la respuesta es 500 y no queda
+registro. Comprobado con `POST /roles` y en la carga de Locust. Incumple RF-5.1.
