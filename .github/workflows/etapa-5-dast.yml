@@ -1,0 +1,55 @@
+# Etapa 5: pruebas dinámicas de seguridad (DAST) con OWASP ZAP (issue #8).
+# Primera versión no bloqueante: las alertas se informan y analizan en qa/evidencias/06-dast.md.
+# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+
+name: "Etapa 5 - DAST (OWASP ZAP)"
+
+on:
+  pull_request:
+    branches: [qa]
+  push:
+    branches: [qa]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dast:
+    name: DAST (OWASP ZAP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v5
+
+      - name: Levantar entorno (BD + API + frontend)
+        uses: ./.github/actions/entorno-ci
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Escanear con ZAP
+        run: bash qa/zap/escanear.sh
+
+      - name: Guardar reportes ZAP
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-zap
+          retention-days: 14
+          path: |
+            qa/reports/zap/*.html
+            qa/reports/zap/*.json
+
+      - name: Resumen
+        if: ${{ !cancelled() }}
+        run: node qa/zap/resumen.js >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Logs del entorno si falla
+        if: ${{ failure() }}
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --no-color --tail 200
