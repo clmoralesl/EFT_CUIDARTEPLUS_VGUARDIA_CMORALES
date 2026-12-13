@@ -1,14 +1,10 @@
 # Etapa 5: pruebas dinámicas de seguridad (DAST) con OWASP ZAP (issue #8).
 # Primera versión no bloqueante: las alertas se informan y analizan en qa/evidencias/06-dast.md.
-# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+# La ejecuta el orquestador pipeline-qa.yml; también se puede lanzar sola (workflow_dispatch).
 
 name: "Etapa 5 - DAST (OWASP ZAP)"
 
 on:
-  pull_request:
-    branches: [qa]
-  push:
-    branches: [qa]
   workflow_call:
   workflow_dispatch:
 

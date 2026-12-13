@@ -1,7 +1,7 @@
 # Etapa 3: pruebas de la API con Vitest + Supertest contra PostgreSQL real, con cobertura (issue #6).
 # La API corre como proceso aparte bajo c8. Los defectos conocidos usan it.fails: no bloquean, y
 # avisan si alguien los corrige. Cualquier otra prueba que falle bloquea la etapa.
-# En PR y push a qa la llama la etapa 1 (SAST), que necesita la cobertura para SonarCloud.
+# La ejecuta el orquestador pipeline-qa.yml antes de SAST, que necesita su cobertura.
 
 name: "Etapa 3 - Pruebas de API (Vitest)"
 

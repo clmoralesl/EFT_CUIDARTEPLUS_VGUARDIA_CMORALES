@@ -1,14 +1,10 @@
 # Etapa 2: análisis de dependencias (SCA) con Snyk (issue #5).
 # Falla ante una high/critical sin excepción vigente en qa/snyk/, o si Snyk no puede ejecutarse.
-# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+# La ejecuta el orquestador pipeline-qa.yml; también se puede lanzar sola (workflow_dispatch).
 
 name: "Etapa 2 - SCA (Snyk)"
 
 on:
-  pull_request:
-    branches: [qa]
-  push:
-    branches: [qa]
   workflow_call:
     secrets:
       SNYK_TOKEN:
