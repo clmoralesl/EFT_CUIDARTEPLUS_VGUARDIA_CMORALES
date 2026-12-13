@@ -110,3 +110,10 @@ creado; un caso que falla es un resultado, no un error de la suite). Variables: 
 ```bash
 qa/node_modules/.bin/playwright test -c qa/casos/playwright.config.mjs
 ```
+
+## Verificación de hallazgos
+
+`qa/hallazgos/verificar.mjs` confirma las sospechas del registro contra un entorno **desechable**
+(escribe datos). Para el secreto por defecto, levantar el backend con `JWT_SECRET` vacío.
+Variables: `API_URL`, `DB_CT`. El gráfico se genera con `python qa/hallazgos/grafico.py`
+(requiere matplotlib).
