@@ -1,14 +1,10 @@
 # Etapa 4: pruebas E2E de la interfaz con Playwright en Chromium (issue #7).
 # Los defectos conocidos usan test.fail: no bloquean y avisan si alguien los corrige.
-# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+# La ejecuta el orquestador pipeline-qa.yml; también se puede lanzar sola (workflow_dispatch).
 
 name: "Etapa 4 - E2E (Playwright)"
 
 on:
-  pull_request:
-    branches: [qa]
-  push:
-    branches: [qa]
   workflow_call:
   workflow_dispatch:
 

@@ -1,14 +1,10 @@
 # Etapa 6: rendimiento con Locust (API) y Lighthouse (navegador) (issue #9).
 # Falla si se supera un umbral de qa/performance/umbrales.json.
-# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+# La ejecuta el orquestador pipeline-qa.yml; también se puede lanzar sola (workflow_dispatch).
 
 name: "Etapa 6 - Rendimiento (Locust y Lighthouse)"
 
 on:
-  pull_request:
-    branches: [qa]
-  push:
-    branches: [qa]
   workflow_call:
   workflow_dispatch:
 

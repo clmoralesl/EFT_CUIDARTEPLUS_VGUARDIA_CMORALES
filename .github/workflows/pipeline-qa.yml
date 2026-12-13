@@ -1,0 +1,105 @@
+# Pipeline CI/CD de calidad y seguridad de CuidartePlus (issue #10).
+# Único punto de entrada: cada PR hacia qa, cada push a qa y ejecución manual.
+#
+#   2. SCA (Snyk) ──────────────┐                        ┌─> 5. DAST (ZAP) ────────┐
+#                               ├─> 4. E2E (Playwright) ─┤                         ├─> 7. Deploy (qa)
+#   3. API (Vitest) ─> 1. SAST ─┘                        └─> 6. Rendimiento ───────┘
+#
+# SAST corre después de las pruebas de API para enviar su cobertura a SonarCloud.
+# Quality gates: una etapa que falla bloquea las siguientes. Política "bloquear solo lo nuevo":
+# los defectos ya conocidos del caso de estudio se informan y no bloquean.
+# En PR el deploy corre como ensayo; en push a qa espera la aprobación del environment "qa".
+
+name: Pipeline QA
+
+on:
+  push:
+    branches: [qa]
+  pull_request:
+    branches: [qa]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# En un PR se cancela la ejecución anterior; en qa cada push se ejecuta completo.
+concurrency:
+  group: pipeline-qa-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sca:
+    name: SCA
+    uses: ./.github/workflows/etapa-2-sca.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      security-events: write # SARIF a Security > Code scanning
+
+  api:
+    name: API
+    uses: ./.github/workflows/etapa-3-api.yml
+
+  sast:
+    name: SAST
+    needs: [api]
+    if: ${{ !cancelled() }} # el análisis se hace aunque fallen las pruebas de API
+    uses: ./.github/workflows/etapa-1-sast.yml
+    secrets: inherit
+    permissions:
+      contents: read
+      pull-requests: read # SonarCloud decora el análisis del PR
+
+  e2e:
+    name: E2E
+    needs: [sca, api, sast]
+    uses: ./.github/workflows/etapa-4-e2e.yml
+
+  dast:
+    name: DAST
+    needs: [e2e]
+    uses: ./.github/workflows/etapa-5-dast.yml
+
+  rendimiento:
+    name: Rendimiento
+    needs: [e2e]
+    uses: ./.github/workflows/etapa-6-rendimiento.yml
+
+  deploy:
+    name: Deploy
+    needs: [dast, rendimiento]
+    uses: ./.github/workflows/etapa-7-deploy.yml
+    permissions:
+      contents: read
+      actions: read # leer quién aprobó el despliegue
+
+  resumen:
+    name: Resumen del pipeline
+    needs: [sca, api, sast, e2e, dast, rendimiento, deploy]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      # Falla si alguna etapa no terminó bien: es el check obligatorio para fusionar en qa.
+      - name: Estado de cada etapa
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'FIN'
+          import json, os, sys
+          r = json.loads(os.environ["RESULTADOS"])
+          etapas = [("1. SAST (ESLint + SonarCloud)", "sast"), ("2. SCA (Snyk)", "sca"),
+                    ("3. Pruebas de API", "api"), ("4. E2E (Playwright)", "e2e"),
+                    ("5. DAST (OWASP ZAP)", "dast"), ("6. Rendimiento", "rendimiento"),
+                    ("7. Deploy simulado", "deploy")]
+          icono = {"success": "✅ aprobada", "failure": "❌ falló", "cancelled": "⏹️ cancelada",
+                   "skipped": "⏭️ bloqueada"}
+          ok = all(r[c]["result"] == "success" for _, c in etapas)
+          lineas = ["## Pipeline QA · resultado por etapa", "", "| Etapa | Resultado |", "|---|---|"]
+          lineas += [f"| {n} | {icono[r[c]['result']]} |" for n, c in etapas]
+          lineas += ["", f"**Resultado global:** {'✅ todas las etapas aprobadas' if ok else '❌ hay etapas fallidas o bloqueadas'}"]
+          texto = "\n".join(lineas)
+          print(texto)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(texto + "\n")
+          sys.exit(0 if ok else 1)
+          FIN

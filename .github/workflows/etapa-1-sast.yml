@@ -1,15 +1,11 @@
 # Etapa 1: análisis estático (SAST) con ESLint y SonarCloud (issue #4).
 # Política "bloquear solo lo nuevo": qa/eslint/suppressions.json contiene los errores de la línea base.
 # Falla ante un error ESLint nuevo o si el Quality Gate (código nuevo) no pasa.
-# Los disparadores pull_request y push se quitan cuando exista el orquestador (issue #10).
+# La ejecuta el orquestador pipeline-qa.yml; también se puede lanzar sola (workflow_dispatch).
 
 name: "Etapa 1 - SAST (ESLint + SonarCloud)"
 
 on:
-  pull_request:
-    branches: [qa]
-  push:
-    branches: [qa]
   workflow_call:
     secrets:
       SONAR_TOKEN:
@@ -21,13 +17,8 @@ permissions:
   pull-requests: read # SonarCloud decora el análisis del PR
 
 jobs:
-  api:
-    uses: ./.github/workflows/etapa-3-api.yml
-
   sast:
     name: SAST (ESLint + SonarCloud)
-    needs: api
-    if: ${{ !cancelled() }} # el análisis se hace aunque fallen las pruebas
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

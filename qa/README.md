@@ -87,3 +87,10 @@ bash qa/performance/medir.sh
 
 Umbrales en `qa/performance/umbrales.json`; reportes en `qa/reports/perf/`.
 Variables opcionales: `API_URL` y `WEB_URL`.
+
+## Pipeline
+
+`.github/workflows/pipeline-qa.yml` corre en cada PR y push a `qa`: SCA y API → SAST → E2E →
+DAST y Rendimiento → Deploy. El job **Resumen del pipeline** falla si alguna etapa no pasa.
+En `qa` el deploy espera la aprobación del environment `qa`; en un PR corre como ensayo.
+Secretos: `SONAR_TOKEN` y `SNYK_TOKEN`.
