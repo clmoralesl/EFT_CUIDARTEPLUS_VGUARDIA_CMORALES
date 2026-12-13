@@ -1,0 +1,38 @@
+[
+  {
+    "id": "V-1",
+    "tema": "Contraseñas en texto plano",
+    "resultado": "Confirmado",
+    "evidencia": "La columna usuarios.contrasena es igual a la contraseña escrita; filas con hash bcrypt: 0"
+  },
+  {
+    "id": "V-2",
+    "tema": "Registro con 6 caracteres",
+    "resultado": "Confirmado",
+    "evidencia": "POST /autenticacion/registro con \"abc123\": 201"
+  },
+  {
+    "id": "V-3",
+    "tema": "JWT no revocado",
+    "resultado": "Confirmado",
+    "evidencia": "POST /autenticacion/logout: 404; GET /usuarios con el mismo token: 200"
+  },
+  {
+    "id": "V-4",
+    "tema": "Subida sin transacción",
+    "resultado": "Confirmado",
+    "evidencia": "Envío de 2 PDF con fallo en el segundo: 500; documentos que quedaron: 1; registros de auditoría nuevos: 0"
+  },
+  {
+    "id": "V-5",
+    "tema": "Secreto JWT por defecto",
+    "resultado": "Confirmado",
+    "evidencia": "Token firmado con 'inseguro' (backend sin JWT_SECRET): GET /usuarios responde 200"
+  },
+  {
+    "id": "V-6",
+    "tema": "CORS abierto",
+    "resultado": "Confirmado",
+    "evidencia": "Preflight desde https://atacante.example: 204, Access-Control-Allow-Origin: *"
+  }
+]

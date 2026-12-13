@@ -1,6 +1,7 @@
 # Hallazgos
 
-Los defectos se documentan, no se corrigen.
+Los defectos se documentan, no se corrigen. El registro consolidado, con severidad y recomendación,
+está en `docs/informe/03-resultados-mejoras-conclusiones.md`.
 
 ## H-01 · Puerto del frontend inconsistente (3333 / 3334)
 
@@ -73,6 +74,6 @@ A 393 px de ancho el campo se reduce a pocos píxeles (CP-51).
 
 La API no tiene ruta de logout; el token sigue siendo válido hasta vencer (2 h). Incumple RF-1.2.
 
-## H-12 · Sin TLS y contraseñas en texto plano (crítico)
+## H-12 · Sin TLS y contraseñas en texto plano (alto)
 
 La API solo atiende HTTP (CP-26) y las contraseñas se guardan sin bcrypt. Incumple NFR-SEG-1 y NFR-SEG-2.
