@@ -21,7 +21,8 @@ Los defectos se documentan, no se corrigen.
 - `POST`, `PUT` y `DELETE /roles` no verifican token; `GET /roles` responde 200 sin token (comprobado).
 - `POST /usuarios` exige token pero no rol admin, y acepta `rol_id`.
 
-Las escrituras se identificaron **por revisión de código y no se han ejecutado**.
+Comprobado con las pruebas de API (base desechable): sin token se crea un rol y se elimina un
+usuario, y un paciente puede crear un administrador.
 Incumple NFR-SEG-4.
 
 ## H-03 · La descarga de documentos no se audita
