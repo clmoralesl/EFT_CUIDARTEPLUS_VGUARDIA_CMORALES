@@ -115,8 +115,7 @@ qa/node_modules/.bin/playwright test -c qa/casos/playwright.config.mjs
 
 `qa/hallazgos/verificar.mjs` confirma las sospechas del registro contra un entorno **desechable**
 (escribe datos). Para el secreto por defecto, levantar el backend con `JWT_SECRET` vacío.
-Variables: `API_URL`, `DB_CT`. El gráfico se genera con `python qa/hallazgos/grafico.py`
-(requiere matplotlib).
+Variables: `API_URL`, `DB_CT`.
 
 ## Carga de 200 usuarios y anexos
 
