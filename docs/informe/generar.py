@@ -232,7 +232,8 @@ def figura(titulo, ruta):
         im.crop((0, 0, min(im.width, max(caja[2] + 20, 640)), min(im.height, caja[3] + 20))).save(ruta)
     with Image.open(ruta) as im:
         prop = im.height / im.width
-    ancho = min(15.5, 17 / prop)
+    # Capturas más chicas en las evidencias complementarias para que el informe sea ejecutivo
+    ancho = min(11, 7.5 / prop) if "complementarias" in titulo_actual else min(14, 11 / prop)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.line_spacing = 1.0

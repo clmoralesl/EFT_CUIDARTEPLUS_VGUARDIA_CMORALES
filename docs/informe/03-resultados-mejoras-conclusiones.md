@@ -85,11 +85,9 @@ Durante el escaneo activo la API se cayó repetidamente por una petición multip
 
 Con 200 usuarios el p95 global fue de 4,7 s. Los valores de 20 usuarios corresponden a integración continua y los de 200 a un equipo local (16 CPU, 8 GB), por lo que no son directamente comparables. Con 200 usuarios se cortaron además 27 conexiones; la API no se reinició.
 
-### 6.6 Capturas de las pruebas
+### 6.6 Capturas principales
 
-![CP-03. Contraseña almacenada en texto plano](../../qa/evidencias/casos/CP-03.png)
-
-![CP-26. Inicio de sesión sin TLS](../../qa/evidencias/manuales/CP-26.png)
+El resto de las capturas está en el Anexo E.
 
 ![CP-30. Accesos de un paciente a datos ajenos y error 500 en su propio examen](../../qa/evidencias/manuales/CP-30.png)
 
@@ -99,39 +97,11 @@ Con 200 usuarios el p95 global fue de 4,7 s. Los valores de 20 usuarios correspo
 
 ![CP-61. Cuenta creada con una contraseña débil](../../qa/evidencias/casos/CP-61.png)
 
-![CP-45. Sin conexión, informa que el paciente no existe](../../qa/evidencias/manuales/CP-45.png)
-
-![CP-46. Mensaje con el backend detenido](../../qa/evidencias/manuales/CP-46.png)
-
-![CP-51. Campo de búsqueda colapsado en un móvil vertical](../../qa/evidencias/manuales/CP-51-iphone14pro-ficha.png)
-
-![CP-57. Carga de varios documentos](../../qa/evidencias/casos/CP-57.png)
-
-### 6.7 Capturas de las herramientas
-
-![Etapas del pipeline en GitHub Actions](../../qa/evidencias/herramientas/pipeline-etapas.png)
-
-![Flujo del pipeline aprobado](../../qa/evidencias/herramientas/pipeline.png)
+![OWASP ZAP: escaneo activo de la API](../../qa/evidencias/herramientas/zap-api.png)
 
 ![SonarCloud: análisis del código de la aplicación (rama main, sin cambios en la aplicación)](../../qa/evidencias/herramientas/sonarcloud.png)
 
 SonarCloud reporta 8 problemas de seguridad (calificación E), 22 de fiabilidad (C), 121 de mantenibilidad (A) y 12,2 % de duplicación en 11 mil líneas. La calificación E confirma que la seguridad es el punto más débil; la cobertura no se muestra en esta rama y se mide con las pruebas de API.
-
-![ESLint: 36 hallazgos de la línea base](../../qa/evidencias/herramientas/eslint.png)
-
-![Snyk: resumen del primer análisis, generado desde su reporte JSON](../../qa/evidencias/herramientas/snyk.png)
-
-![Cobertura de las pruebas de API: 68,8 % de líneas](../../qa/evidencias/herramientas/cobertura-api.png)
-
-![OWASP ZAP: escaneo activo de la API](../../qa/evidencias/herramientas/zap-api.png)
-
-![OWASP ZAP: escaneo pasivo del frontend](../../qa/evidencias/herramientas/zap-frontend.png)
-
-![Lighthouse: rendimiento del buscador de pacientes](../../qa/evidencias/herramientas/lighthouse-buscador.png)
-
-![Lighthouse: rendimiento del inicio en móvil](../../qa/evidencias/herramientas/lighthouse-inicio-movil.png)
-
-![Lighthouse: accesibilidad del formulario de examen (88 puntos, 24 de 27 auditorías)](../../qa/evidencias/herramientas/lighthouse-accesibilidad.png)
 
 ## 7. Propuesta de mejora
 

@@ -56,3 +56,30 @@ Los reportes HTML completos se adjuntan en `qa/evidencias/reportes/` del reposit
 ![Reporte de Locust con 200 usuarios](recorte:locust-200-usuarios)
 
 ![Reporte de Playwright](../../qa/evidencias/reportes/playwright-e2e.png)
+
+### Anexo E. Evidencias complementarias
+
+![CP-03. Contraseña almacenada en texto plano](../../qa/evidencias/casos/CP-03.png)
+
+![CP-26. Inicio de sesión sin TLS](../../qa/evidencias/manuales/CP-26.png)
+
+![CP-45. Sin conexión, informa que el paciente no existe](../../qa/evidencias/manuales/CP-45.png)
+
+![CP-46. Mensaje con el backend detenido](../../qa/evidencias/manuales/CP-46.png)
+
+![CP-51. Campo de búsqueda colapsado en un móvil vertical](../../qa/evidencias/manuales/CP-51-iphone14pro-ficha.png)
+
+![CP-57. Carga de varios documentos](../../qa/evidencias/casos/CP-57.png)
+
+![Etapas del pipeline en GitHub Actions](../../qa/evidencias/herramientas/pipeline-etapas.png)
+
+![ESLint: 36 hallazgos de la línea base](../../qa/evidencias/herramientas/eslint.png)
+
+![Snyk: resumen del primer análisis, generado desde su reporte JSON](../../qa/evidencias/herramientas/snyk.png)
+
+![Cobertura de las pruebas de API: 68,8 % de líneas](../../qa/evidencias/herramientas/cobertura-api.png)
+
+![OWASP ZAP: escaneo pasivo del frontend](../../qa/evidencias/herramientas/zap-frontend.png)
+
+![Lighthouse: accesibilidad del formulario de examen (88 puntos, 24 de 27 auditorías)](../../qa/evidencias/herramientas/lighthouse-accesibilidad.png)
+
