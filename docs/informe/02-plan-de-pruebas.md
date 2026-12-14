@@ -121,16 +121,16 @@ En un PR el despliegue es un ensayo sin aprobación; en `qa` espera a un revisor
 
 ### 3.11 Cronograma y responsables
 
-Las fases siguen el orden de dependencias de las tareas. La entrega es en las semanas 17 y 18 del semestre.
+Las especificaciones del EFT se recibieron el 26 de noviembre de 2026 y el examen es el 16 de diciembre. Cada fase comienza cuando terminan las fases de las que depende.
 
 | Fase | Entregable | Depende de | Responsable | Plazo |
 |---|---|---|---|---|
-| 1. Base y análisis | Entorno de CI, requisitos, plan | — | Equipo | Semana 1 |
-| 2. Análisis y automatización | SAST, SCA, API, E2E | Fase 1 | Equipo | Semana 2 |
-| 3. Pruebas dinámicas y orquestación | DAST, rendimiento, pipeline | Fase 2 | Equipo | Semana 2 |
-| 4. Ejecución | Pruebas manuales y casos de la planilla | Fases 2 y 3 | Equipo | Semana 3 |
-| 5. Análisis e informe | Hallazgos, mejoras, informe | Fase 4 | Equipo | Semana 4 |
-| 6. Presentación | Diapositivas y ensayo | Fase 5 | Equipo | Semana 4 |
+| 1. Base y análisis | Entorno de CI, requisitos, plan | — | Equipo | 26-11 al 02-12 |
+| 2. Análisis y automatización | SAST, SCA, API, E2E | Fase 1 | Equipo | 03-12 al 07-12 |
+| 3. Pruebas dinámicas y orquestación | DAST, rendimiento, pipeline | Fase 2 | Equipo | 08-12 al 10-12 |
+| 4. Ejecución | Pruebas manuales y casos de la planilla | Fases 2 y 3 | Equipo | 11-12 al 12-12 |
+| 5. Análisis e informe | Hallazgos, mejoras, informe | Fase 4 | Equipo | 13-12 al 14-12 |
+| 6. Presentación | Diapositivas y ensayo | Fase 5 | Equipo | 14-12 al 16-12 |
 
 ### 3.12 Riesgos del plan
 
