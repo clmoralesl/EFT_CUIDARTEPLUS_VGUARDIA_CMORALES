@@ -113,6 +113,10 @@ Con 200 usuarios el p95 global fue de 4,7 s. Los valores de 20 usuarios correspo
 
 ![Flujo del pipeline aprobado](../../qa/evidencias/herramientas/pipeline.png)
 
+![SonarCloud: análisis del código de la aplicación (rama main, sin cambios en la aplicación)](../../qa/evidencias/herramientas/sonarcloud.png)
+
+SonarCloud reporta 8 problemas de seguridad (calificación E), 22 de fiabilidad (C), 121 de mantenibilidad (A) y 12,2 % de duplicación en 11 mil líneas. La calificación E confirma que la seguridad es el punto más débil; la cobertura no se muestra en esta rama y se mide con las pruebas de API.
+
 ![ESLint: 36 hallazgos de la línea base](../../qa/evidencias/herramientas/eslint.png)
 
 ![Snyk: resumen del primer análisis, generado desde su reporte JSON](../../qa/evidencias/herramientas/snyk.png)
