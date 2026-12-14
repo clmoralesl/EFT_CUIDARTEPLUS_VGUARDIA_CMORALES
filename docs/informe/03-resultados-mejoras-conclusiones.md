@@ -89,7 +89,7 @@ Con 200 usuarios el p95 global fue de 4,7 s. Los valores de 20 usuarios correspo
 
 El resto de las capturas está en el Anexo E.
 
-![CP-30. Accesos de un paciente a datos ajenos y error 500 en su propio examen](../../qa/evidencias/manuales/CP-30.png)
+![CP-30. El paciente no puede abrir su propio examen](../../qa/evidencias/capturas-equipo/paciente-examen-error.png)
 
 ![CP-56. El paciente abre el buscador de pacientes](../../qa/evidencias/casos/CP-56.png)
 
