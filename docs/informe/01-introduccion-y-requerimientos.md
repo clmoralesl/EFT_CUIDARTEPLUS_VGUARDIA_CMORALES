@@ -19,7 +19,7 @@ CreaLab es una empresa especializada en soluciones tecnológicas para pymes. Des
 ```mermaid
 flowchart LR
   U["Navegador<br/>(admin · médico · paciente)"]
-  subgraph D["Docker Compose · red cuidarteplus-network"]
+  subgraph D["Docker Compose"]
     F["Frontend<br/>React 19 + Vite + MUI<br/>servido por nginx · :3334"]
     B["API REST<br/>Node.js + Express 4<br/>JWT · multer · yup · :4445"]
     P[("PostgreSQL 15 · :15443<br/>datos y documentos PDF")]
@@ -46,7 +46,7 @@ La **calidad** asegura que el sistema haga lo que el usuario necesita y lo haga 
 
 Fuente: ERS v2.0 (24/06/2026). Cada requisito tiene una categoría principal: **F** funcional, **NF** no funcional, **S** seguridad, **N** normativo. Los identificadores `ALC`, `RES`, `INT` y `CA` son propios de este informe, para exigencias que el ERS redacta sin número.
 
-**Cobertura:** un CP "asociado" significa que verifica el requisito total o parcialmente, no que la prueba se haya aprobado. Los CP son los de la planilla v11.
+**Cobertura:** un CP "asociado" significa que verifica el requisito total o parcialmente, no que la prueba se haya aprobado. Los CP son los de la planilla de casos de prueba de CuidartePlus.
 
 ### 2.1 Requisitos funcionales
 

@@ -2,7 +2,7 @@
 
 ## 4. Diseño de casos de prueba
 
-Los casos se derivan de los requisitos del ERS v2.0 y de la matriz legal. Cada uno define identificador, requisito, tipo, precondiciones, datos de entrada, pasos, resultado esperado e importancia. La planilla reúne 64 casos; su definición resumida está en el Anexo B y la completa en el archivo anexo `Casos_de_prueba_CuidartePlus_ejecucion_v12.xlsx`.
+Los casos se derivan de los requisitos del ERS v2.0 y de la matriz legal. Cada uno define identificador, requisito, tipo, precondiciones, datos de entrada, pasos, resultado esperado e importancia. La planilla de casos de prueba de CuidartePlus reúne 64 casos; su definición resumida está en el Anexo B y la completa en el archivo anexo `Casos_de_prueba_CuidartePlus_ejecucion_v12.xlsx`.
 
 ### 4.1 Casos nuevos de esta iteración
 

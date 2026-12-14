@@ -11,7 +11,7 @@ Este plan actualiza el control de calidad, seguridad y cumplimiento de Cuidarte+
 | Dentro | Fuera |
 |---|---|
 | Frontend React, API Express, base PostgreSQL y su despliegue con Docker Compose | Corrección de defectos: el código base no se modifica |
-| Los 61 casos de la planilla v11 y los que cubran vacíos | Infraestructura de producción real (el despliegue es simulado) |
+| Los 61 casos iniciales de la planilla de casos de prueba de CuidartePlus y los que cubran vacíos | Infraestructura de producción real (el despliegue es simulado) |
 | Análisis estático, de dependencias y dinámico | Pruebas activas contra cualquier entorno ajeno al local o de CI |
 | Verificación técnica frente a las Leyes 19.628, 20.584 y 21.719 | Dictamen o certificación legal |
 | Datos ficticios | Datos reales de pacientes |
@@ -117,7 +117,7 @@ En un PR el despliegue es un ensayo sin aprobación; en `qa` espera a un revisor
 | Entorno | Docker Compose (API :4445, frontend :3334, PostgreSQL :15443); runners de GitHub Actions |
 | Herramientas | GitHub, ESLint, SonarCloud, Snyk, Vitest, Supertest, c8, Playwright, OWASP ZAP, Caido, Locust, Lighthouse |
 | Datos | Dump de prueba y las cuentas admin, médico y paciente |
-| Gestión de casos | Planilla v11 (no se usa SquashTM) |
+| Gestión de casos | Planilla de casos de prueba de CuidartePlus (no se usa SquashTM) |
 
 ### 3.11 Cronograma y responsables
 

@@ -4,7 +4,7 @@
 
 ### 6.1 Resumen de la ejecución
 
-- **Casos de prueba:** 64 ejecutados (61 de la v11 y 3 nuevos), 47 aprobados, 17 fallados, 0 bloqueados. Los 19 casos manuales asistidos tienen revisión humana pendiente.
+- **Casos de prueba:** 64 ejecutados (61 iniciales y 3 agregados durante la ejecución), 47 aprobados, 17 fallados, 0 bloqueados. Los 19 casos manuales asistidos tienen revisión humana pendiente.
 - **Pruebas automatizadas:** 72 de API (54 pasan, 18 defectos conocidos, 68,8 % de líneas cubiertas) y 16 E2E (13 pasan, 3 defectos conocidos).
 - **Análisis:** ESLint, 36 hallazgos en la línea base; Snyk, 27 vulnerabilidades en el backend y 67 en el frontend en el primer análisis; ZAP, sin alertas de nivel FAIL.
 - **Rendimiento:** con 20 usuarios, el control del pipeline cumple salvo el borrado de documentos (R-27). Con 200 usuarios y las 32 operaciones de la API, ninguna medición cumple (p95 global 4,7 s; `10-carga-200.md`). La accesibilidad del formulario de examen queda en 88 de 90.
@@ -24,7 +24,7 @@ Verificadas el 13-12-2026 en un entorno desechable con `qa/hallazgos/verificar.m
 
 ### 6.3 Registro único de hallazgos
 
-Severidad según la escala del apartado 3.8; seguridad clasificada con OWASP Top 10:2025 y calidad con ISO/IEC 25010:2023. Las evidencias `NN-*.md` están en `qa/evidencias/`, los `CP` en la planilla de ejecución v12 y `H-nn` en `qa/HALLAZGOS.md`. «—» indica que no se identificó un requisito o una norma directamente afectados.
+Severidad según la escala del apartado 3.8; seguridad clasificada con OWASP Top 10:2025 y calidad con ISO/IEC 25010:2023. Las evidencias `NN-*.md` están en `qa/evidencias/`, los `CP` en la planilla de casos de prueba de CuidartePlus y `H-nn` en `qa/HALLAZGOS.md`. «—» indica que no se identificó un requisito o una norma directamente afectados.
 
 | ID | Descripción | Severidad | Categoría | Requisito | Ley | Evidencia | Recomendación |
 |---|---|---|---|---|---|---|---|

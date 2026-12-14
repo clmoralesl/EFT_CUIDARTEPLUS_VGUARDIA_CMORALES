@@ -1,5 +1,5 @@
 # Actualiza el índice y exporta el informe a PDF con Microsoft Word.
-$base = Join-Path $PSScriptRoot "ET_001V_GRUPO_X"
+$base = Join-Path $PSScriptRoot "ET_001V_GRUPO_6"
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
 $doc = $word.Documents.Open("$base.docx")

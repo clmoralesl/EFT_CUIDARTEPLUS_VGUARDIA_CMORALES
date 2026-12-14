@@ -21,7 +21,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 BASE = RAIZ / "docs/informe"
 TMP = RAIZ / "qa/reports/informe"
 TMP.mkdir(parents=True, exist_ok=True)
-NOMBRE = "ET_001V_GRUPO_X"
+NOMBRE = "ET_001V_GRUPO_6"
 APARTADOS = ["01-introduccion-y-requerimientos", "02-plan-de-pruebas", "04-casos-y-ejecucion",
              "03-resultados-mejoras-conclusiones", "09-anexos"]
 
@@ -130,7 +130,7 @@ centrado("CuidartePlus", 14, True, 60)
 centrado("Informe de calidad, seguridad y cumplimiento normativo", 14, True)
 centrado("Evaluación Final Transversal · ISY1102 Seguridad y Calidad en el Desarrollo de Software", antes=24)
 for dato in ["Carrera: Ingeniería en Informática", "Sección: 001V", "Docente: Luis Alejandro Ponce Sánchez",
-             "Fecha: 13 de diciembre de 2026"]:
+             "Fecha: 16 de diciembre de 2026"]:
     centrado(dato)
 centrado("Integrantes", 14, True, 36)
 for nombre in ["Valeska Guardia", "Claudio Morales"]:
