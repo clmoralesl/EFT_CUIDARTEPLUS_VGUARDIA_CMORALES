@@ -235,7 +235,7 @@ def figura(titulo, ruta):
     # Capturas más chicas en las evidencias complementarias para que el informe sea ejecutivo
     ancho = min(11, 7.5 / prop) if "complementarias" in titulo_actual else min(14, 11 / prop)
     if ruta.parent.name == "capturas-equipo":  # texto pequeño: a todo el ancho
-        ancho = 15.5
+        ancho = 11 if ruta.name == "login-cabeceras.png" else 15.5
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.line_spacing = 1.0

@@ -63,6 +63,8 @@ Los reportes HTML completos se adjuntan en `qa/evidencias/reportes/` del reposit
 
 ![CP-26. La contraseña viaja legible en la solicitud de inicio de sesión](../../qa/evidencias/capturas-equipo/login-payload.png)
 
+![CP-26. La solicitud de inicio de sesión usa HTTP, sin cifrado](../../qa/evidencias/capturas-equipo/login-cabeceras.png)
+
 ![CP-45. Sin conexión, informa que el paciente no existe](../../qa/evidencias/manuales/CP-45.png)
 
 ![CP-46. Mensaje con el backend detenido](../../qa/evidencias/manuales/CP-46.png)
