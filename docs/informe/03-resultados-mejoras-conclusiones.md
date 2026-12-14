@@ -107,6 +107,28 @@ Con 200 usuarios el p95 global fue de 4,7 s. Los valores de 20 usuarios correspo
 
 ![CP-57. Carga de varios documentos](../../qa/evidencias/casos/CP-57.png)
 
+### 6.7 Capturas de las herramientas
+
+![Etapas del pipeline en GitHub Actions](../../qa/evidencias/herramientas/pipeline-etapas.png)
+
+![Flujo del pipeline aprobado](../../qa/evidencias/herramientas/pipeline.png)
+
+![ESLint: 36 hallazgos de la línea base](../../qa/evidencias/herramientas/eslint.png)
+
+![Snyk: resumen del primer análisis, generado desde su reporte JSON](../../qa/evidencias/herramientas/snyk.png)
+
+![Cobertura de las pruebas de API: 68,8 % de líneas](../../qa/evidencias/herramientas/cobertura-api.png)
+
+![OWASP ZAP: escaneo activo de la API](../../qa/evidencias/herramientas/zap-api.png)
+
+![OWASP ZAP: escaneo pasivo del frontend](../../qa/evidencias/herramientas/zap-frontend.png)
+
+![Lighthouse: rendimiento del buscador de pacientes](../../qa/evidencias/herramientas/lighthouse-buscador.png)
+
+![Lighthouse: rendimiento del inicio en móvil](../../qa/evidencias/herramientas/lighthouse-inicio-movil.png)
+
+![Lighthouse: accesibilidad del formulario de examen (88 puntos, 24 de 27 auditorías)](../../qa/evidencias/herramientas/lighthouse-accesibilidad.png)
+
 ## 7. Propuesta de mejora
 
 ### 7.1 Priorización por riesgo y esfuerzo
