@@ -1,7 +1,7 @@
 # Hallazgos
 
 Los defectos se documentan, no se corrigen. El registro consolidado, con severidad y recomendación,
-está en `docs/informe/03-resultados-mejoras-conclusiones.md`.
+está en el informe (`docs/informe/ET_001V_GRUPO_6.docx`, apartado 6).
 
 ## H-01 · Puerto del frontend inconsistente (3333 / 3334)
 
