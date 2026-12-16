@@ -50,6 +50,46 @@ CASOS_NUEVOS = [
      "La carpeta se sirve como contenido público", "Falla"),
 ]
 
+# Condición comprobada en cada caso no funcional (reemplaza el texto de la v11, que describía un paso)
+ESPERADO = {
+    
+"CP-03": "La contraseña está guardada en la base como hash bcrypt, no en texto plano.",
+    "CP-05": "Al abrir /pacientes sin sesión, redirige a /login.",
+    "CP-20": "La API rechaza un archivo que no es PDF y no queda ningún documento guardado.",
+    "CP-26": "El inicio de sesión viaja por HTTPS (TLS).",
+    "CP-27": "Las cargas de inyección SQL en el login no permiten ingresar (401).",
+    "CP-28": "El texto con código ingresado como nombre no se ejecuta en la interfaz.",
+    "CP-29": "Sin token o con token alterado la API responde 401, y el token tiene vencimiento.",
+    "CP-30": "El paciente no obtiene datos de otros: 403 o lista vacía.",
+    "CP-31": "p95 de crear paciente menor o igual a 300 ms.",
+    "CP-32": "Puntaje de rendimiento de 90 o más, LCP hasta 2.000 ms y ficha cargada en hasta 2.000 ms.",
+    "CP-33": "p95 de editar paciente menor o igual a 300 ms.",
+    "CP-34": "p95 de eliminar paciente (por API) menor o igual a 300 ms.",
+    "CP-35": "En móvil, LCP del inicio hasta 2.500 ms y CLS hasta 0,1.",
+    "CP-36": "Puntaje de accesibilidad del formulario de examen de 90 o más.",
+    "CP-37": "p95 de subir 1 y 3 PDF menor o igual a 5.000 ms.",
+    "CP-38": "Al alternar entre vistas, el cambio más lento no supera 2.000 ms y no hay errores de página.",
+    "CP-39": "Texto legible: tamaño de al menos 14 px y contraste de al menos 4,5:1.",
+    "CP-40": "No se puede llegar a los exámenes sin elegir antes un paciente.",
+    "CP-41": "Al registrar un paciente aparece un mensaje de confirmación comprensible.",
+    "CP-42": "Se puede ingresar usando solo el teclado (Tab y Enter).",
+    "CP-43": "Todos los controles tienen nombre accesible y las imágenes tienen texto alternativo.",
+    "CP-44": "Al recargar la página, la sesión se mantiene.",
+    "CP-45": "Sin conexión, el aviso informa el problema de red sin entregar información falsa.",
+    "CP-46": "Con el backend detenido, el aviso indica que el servicio no está disponible.",
+    "CP-47": "La base restaurada desde el respaldo tiene los mismos registros en las tablas revisadas.",
+    "CP-48": "En Chrome, las vistas principales cargan sin errores de página.",
+    "CP-49": "En Firefox, las vistas principales cargan sin errores de página.",
+    "CP-50": "En formato apaisado no hay desborde horizontal de la página.",
+    "CP-51": "En teléfono vertical, los controles se ven y se pueden usar.",
+    "CP-52": "En tableta vertical, las tarjetas se redistribuyen sin desborde.",
+    "CP-56": "Un paciente que abre /pacientes ve «No autorizado».",
+    "CP-58": "Con 11 archivos no se guarda ninguno y el mensaje indica el máximo de 10.",
+    "CP-62": "La API rechaza un PDF de más de 10 MB y no guarda nada.",
+    "CP-63": "La API valida el contenido y rechaza un archivo falso declarado como PDF.",
+    "CP-64": "Pedir un archivo de /files/documentos sin sesión responde 401 o 403.",
+}
+
 
 def automatizados():
     res = {}
@@ -126,6 +166,11 @@ def categoria(tipo):
     partes = [p.strip() for p in tipo.split("/")]
     return f"No funcional · {partes[1]}" if partes[0] == "No Funcional" else partes[0]
 
+
+col_esperado = [c.value for c in hoja[1]].index("RESULTADO ESPERADO") + 1
+for fila in range(2, hoja.max_row + 1):
+    if texto := ESPERADO.get(hoja.cell(fila, 1).value):
+        hoja.cell(fila, col_esperado).value = texto
 
 resumen = wb.create_sheet("Resumen de ejecución")
 resumen.append(["Tipo de prueba", "Ejecutados", "Aprobados", "Fallados", "Bloqueados"])
