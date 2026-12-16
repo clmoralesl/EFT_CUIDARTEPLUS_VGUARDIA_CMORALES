@@ -3,6 +3,26 @@
 # dependencias porque el codigo base no se modifica; la correccion queda como recomendacion.
 version: v1.25.0
 ignore:
+  SNYK-JS-AXIOS-24389584:
+    - "*":
+        reason: "Publicada despues de la linea base: high en axios@1.13.2 (Allocation of Resources Without Limits or Throttling). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.35.0, 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-AXIOS-24389593:
+    - "*":
+        reason: "Publicada despues de la linea base: high en axios@1.13.2 (Memory Allocation with Excessive Size Value). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.35.0, 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-AXIOS-24389596:
+    - "*":
+        reason: "Publicada despues de la linea base: high en axios@1.13.2 (Infinite loop). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
+  SNYK-JS-AXIOS-24427176:
+    - "*":
+        reason: "Publicada despues de la linea base: high en axios@1.13.2 (Open Redirect). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.35.0, 1.21.0."
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-16T00:00:00.000Z
   SNYK-JS-AXIOS-15969258:
     - "*":
         reason: "Linea base EFT: high en axios@1.13.2 via axios@1.13.2 (HTTP Response Splitting). Cliente HTTP del frontend, incluye el envio del token. Prioridad 1. Corregida en 0.31.0, 1.15.0."
