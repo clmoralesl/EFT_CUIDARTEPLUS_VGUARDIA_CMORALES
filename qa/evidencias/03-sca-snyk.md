@@ -120,3 +120,12 @@ riesgo hasta el 2027-01-31, porque el código base no se modifica.
 |---|---|---|
 | SNYK-JS-AXIOS-24337958 | Confused Deputy | 0.35.0, 1.21.0 |
 | SNYK-JS-AXIOS-24337965 | Improper Validation of Unsafe Equivalence in Input | 0.35.0, 1.21.0 |
+
+El 15 y 16-12-2026 se publicaron cuatro vulnerabilidades altas más en `axios@1.13.2`, que bloquearon los PR 35 y 36 sin cambios en las dependencias. Se aceptó el riesgo hasta el 2027-01-31.
+
+| ID | Problema | Corregida en |
+|---|---|---|
+| SNYK-JS-AXIOS-24389584 | Allocation of Resources Without Limits or Throttling | 0.35.0, 1.21.0 |
+| SNYK-JS-AXIOS-24389593 | Memory Allocation with Excessive Size Value | 0.35.0, 1.21.0 |
+| SNYK-JS-AXIOS-24389596 | Infinite loop | 1.21.0 |
+| SNYK-JS-AXIOS-24427176 | Open Redirect | 0.35.0, 1.21.0 |
